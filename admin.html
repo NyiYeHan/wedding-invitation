@@ -109,6 +109,7 @@ details summary{cursor:pointer;color:var(--rose);font-size:13px}
   </div>
 
   <div class="card"><h2>⚙️ အခြား</h2>
+   <label>🎵 သီချင်း (YouTube link)</label><input type="url" data-k="music" placeholder="https://www.youtube.com/watch?v=…">
    <label>Link မပါဘဲ ဖွင့်ရင် ပြမည့် ဧည့်သည်အမည်</label><input type="text" data-k="defaultGuest" placeholder="ဧည့်သည်တော်">
    <label>SMS ဖြင့် RSVP လက်ခံမည့် ဖုန်း</label><input type="text" data-k="rsvpPhone" placeholder="+959…">
    <label>ဆုတောင်းစာ Google Sheet link (/exec)</label><input type="url" data-k="wishesApi" placeholder="https://script.google.com/macros/s/…/exec">
@@ -182,7 +183,7 @@ $("galF").onchange=async e=>{const fs=[...e.target.files];for(const [i,f] of fs.
 addEventListener("beforeunload",e=>{if(isDirty){e.preventDefault();e.returnValue=""}});
 
 /* save: one commit with config.json + new images, then deploy */
-function problems(){const p=[];if(!cfg.groom.name.trim()||!cfg.bride.name.trim())p.push("သတို့သား၊ သတို့သမီး အမည် ထည့်ပါ");if(cfg.mapsUrl&&!/^https:\/\//.test(cfg.mapsUrl))p.push("Google Maps link က https:// နဲ့ စရပါမည်");if(cfg.wishesApi&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.wishesApi))p.push("Google Sheet link မှားနေပါသည်");if(!cfg.start||isNaN(new Date(cfg.start)))p.push("စတင်ချိန် ထည့်ပါ");return p}
+function problems(){const p=[];if(!cfg.groom.name.trim()||!cfg.bride.name.trim())p.push("သတို့သား၊ သတို့သမီး အမည် ထည့်ပါ");if(cfg.mapsUrl&&!/^https:\/\//.test(cfg.mapsUrl))p.push("Google Maps link က https:// နဲ့ စရပါမည်");if(cfg.music&&!/(youtube\.com|youtu\.be)\//.test(cfg.music))p.push("သီချင်းက YouTube link ဖြစ်ရပါမည်");if(cfg.wishesApi&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.wishesApi))p.push("Google Sheet link မှားနေပါသည်");if(!cfg.start||isNaN(new Date(cfg.start)))p.push("စတင်ချိန် ထည့်ပါ");return p}
 $("save").onclick=async()=>{if(!cfg)return;const bad=problems();if(bad.length){st(bad[0],"err");return}
  $("save").disabled=true;$("log").replaceChildren();st("သိမ်းနေပါသည်…");
  try{cfg.version="w"+Date.now();
