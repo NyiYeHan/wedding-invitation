@@ -559,10 +559,10 @@ window.__start=function(C){
  const icons=()=>{$("muteX").style.display=playing?"none":"";$("muteW").style.display=playing?"":"none";$("mute").setAttribute("aria-label",playing?"သီချင်း ပိတ်ရန်":"သီချင်း ဖွင့်ရန်")};
  /* YouTube song (C.music), falls back to the built-in tune if YouTube can't play */
  const mu=String(C.music||""),ytId=(mu.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||mu.match(/^([\w-]{11})$/)||[])[1];
- let yt=null,ytReady=false,ytBad=!ytId;
+ let yt=null,ytReady=false,ytBad=!ytId;const ytStart=Math.max(0,parseInt(C.musicStart)||0);
  if(ytId){const host=document.createElement("div");host.id="ytbox";host.style.cssText="position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden";host.innerHTML='<div id="ytp"></div>';document.body.appendChild(host);
-  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player("ytp",{width:200,height:200,videoId:ytId,playerVars:{playsinline:1,controls:0,disablekb:1,loop:1,playlist:ytId,rel:0},
-   events:{onReady:()=>{ytReady=true;yt.setVolume(75);if(playing)yt.playVideo()},onError:()=>{ytBad=true;if(playing){playing=false;synthPlay(true)}}}})};
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player("ytp",{width:200,height:200,videoId:ytId,playerVars:{playsinline:1,controls:0,disablekb:1,rel:0,start:ytStart},
+   events:{onReady:()=>{ytReady=true;yt.setVolume(75);if(playing)yt.playVideo()},onStateChange:e=>{if(e.data===0){yt.seekTo(ytStart,true);yt.playVideo()}},onError:()=>{ytBad=true;if(playing){playing=false;synthPlay(true)}}}})};
   const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";sc.onerror=()=>{ytBad=true};document.head.appendChild(sc)}
  function setPlay(on){if(ytBad){synthPlay(on);return}
   playing=on;if(ytReady){try{if(on){yt.unMute();yt.playVideo()}else yt.pauseVideo()}catch(e){}}icons();

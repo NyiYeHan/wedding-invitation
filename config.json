@@ -73,7 +73,8 @@
   "account": "09 000 000 000"
  },
  "rsvpPhone": "+959000000000",
- "version": "w6",
+ "version": "w7",
  "defaultGuest": "ရွှေပိုးအိ",
- "music": "https://www.youtube.com/watch?v=2Vv-BfVoq4g"
+ "music": "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+ "musicStart": 19
 }
