@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ">
+<meta property="og:description" content="ဖိတ်စာ ဖွင့်ရန် နှိပ်ပါ">
+<meta property="og:url" content="https://wedding-invitation.onrender.com/">
+<meta property="og:image" content="https://wedding-invitation.onrender.com/g1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbeff1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeff1;--bg2:#f8e4e8;--plum:#6e2346;--plum2:#8a3459;--rose:#c9638a;--rose2:#e7a3b8;--gold:#c49a45;--gold2:#e9cf8f;--card:#fffaf7;--ink:#4b2236;--mute:#8d6676;--line:#efd2da;
+ --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif Myanmar",Padauk,serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+button{font:inherit;cursor:pointer}a{color:inherit}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(40% 30% at 8% 12%,rgba(231,163,184,.35),transparent 70%),radial-gradient(45% 35% at 95% 30%,rgba(233,207,143,.28),transparent 70%),
+ radial-gradient(50% 40% at 10% 85%,rgba(231,163,184,.3),transparent 70%),linear-gradient(180deg,#fdf4f5,#f9e7ea)}
+
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+main{position:relative;z-index:2}
+.wrap{width:min(1000px,100%);margin:0 auto;padding:0 18px}
+section{padding:78px 0 40px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+/* top bar */
+#top{position:fixed;left:0;right:0;top:0;z-index:30;padding:calc(var(--top) + 10px) 12px 8px;display:flex;align-items:center;gap:10px;pointer-events:none;transition:opacity .5s}
+#top>*{pointer-events:auto}
+.badge{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 5px;border-radius:999px;background:rgba(255,250,247,.9);border:1px solid var(--line);box-shadow:0 6px 18px rgba(110,35,70,.08);font:600 12px "Cormorant Garamond",serif;letter-spacing:.16em;color:var(--plum);white-space:nowrap}
+.badge i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 10px "Cormorant Garamond",serif;font-style:normal;letter-spacing:0;color:#fff;background:linear-gradient(135deg,#d97c9c,#a8456c)}
+nav#nav{flex:1;min-width:0;display:flex;justify-content:center}
+nav#nav .pillnav{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:rgba(255,250,247,.9);border:1px solid var(--line);box-shadow:0 6px 18px rgba(110,35,70,.08);backdrop-filter:blur(8px)}
+nav#nav .pillnav::-webkit-scrollbar{display:none}
+nav#nav a{flex:none;text-decoration:none;font-size:12.5px;color:var(--ink);padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+nav#nav a.on{background:linear-gradient(135deg,#d97c9c,#b14f77);color:#fff}
+#mute{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,250,247,.9);color:var(--plum);display:grid;place-items:center;box-shadow:0 6px 18px rgba(110,35,70,.08)}
+@media(max-width:380px){.badge span{display:none}.badge{padding:0 5px}}
+/* shared */
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(255,250,247,.92);border:1px solid rgba(196,154,69,.4);font:600 11px "Cormorant Garamond",serif;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.kicker::before,.kicker::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.h2{margin:14px 0 6px;font-size:clamp(25px,6.4vw,38px);font-weight:800;line-height:1.5;color:var(--plum)}
+.sub{margin:0 auto;max-width:620px;font-size:14px;line-height:1.95;color:var(--mute)}
+.div{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;color:var(--gold)}
+.div::before,.div::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.div::after{transform:scaleX(-1)}
+.center{text-align:center}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(110,35,70,.08)}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(196,154,69,.28);border-radius:15px;pointer-events:none}
+.card .cnr{position:absolute;width:16px;height:16px;border-color:rgba(196,154,69,.7);border-style:solid;border-width:0}
+.cnr.a{left:14px;top:14px;border-left-width:1px;border-top-width:1px}.cnr.b{right:14px;top:14px;border-right-width:1px;border-top-width:1px}.cnr.c{left:14px;bottom:14px;border-left-width:1px;border-bottom-width:1px}.cnr.d{right:14px;bottom:14px;border-right-width:1px;border-bottom-width:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;text-decoration:none;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#d97c9c,#a8456c);box-shadow:0 10px 24px rgba(168,69,108,.3)}
+.btn.out{background:#fffaf7;color:var(--plum);border:1px solid var(--line);box-shadow:none;font-weight:500}
+.rings{display:block;margin:0 auto;width:min(250px,66vw);height:auto}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:calc(var(--top) + 30px) 22px calc(var(--bot) + 30px);
+ background:radial-gradient(60% 40% at 50% 30%,#fff7f8,transparent 70%),linear-gradient(180deg,#fcf1f3,#f6dfe5);transition:opacity 1.1s ease,visibility 0s 1.1s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .title{font-size:15px;color:var(--rose)}
+#gate .nm{font-size:clamp(24px,7vw,34px);font-weight:800;color:var(--plum);line-height:1.5}
+#gate .amp{font:400 34px/1 "Great Vibes",cursive;color:var(--gold)}
+#gate .gc{padding:12px 26px;border-radius:16px;background:rgba(255,250,247,.9);border:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.8}
+#gate .gc b{display:block;font-size:19px;color:var(--plum)}
+#openBtn{position:relative}#openBtn::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(201,99,138,.45);animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.95);opacity:1}to{transform:scale(1.14);opacity:0}}
+.garland{position:absolute;left:0;right:0;top:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(110,35,70,.12))}
+#gate .garland{top:calc(var(--top) + 0px)}
+#home{position:relative}#home .garland{top:calc(var(--top) + 58px)}
+.jascorner{position:absolute;width:62px;height:62px;pointer-events:none;z-index:1}
+.jascorner.l{left:-8px;top:-10px}.jascorner.r{right:-8px;top:-10px;transform:scaleX(-1)}
+/* hero */
+#home{min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--top) + 76px)}
+.guestcard{display:inline-block;padding:12px 30px 14px;margin-bottom:18px;font-size:13px;color:var(--mute);line-height:1.8}
+.guestcard b{font-size:20px;color:var(--plum)}
+.hero-t{position:relative}
+.hero-t .bgrings{position:absolute;left:50%;top:46%;width:min(420px,96vw);transform:translate(-50%,-50%);opacity:.13;pointer-events:none}
+.hero-t .lbl{font-size:16px;color:var(--rose);margin:0}
+.bigname{margin:6px 0 0;font-size:clamp(34px,10vw,64px);font-weight:800;line-height:1.45;color:var(--plum);position:relative}
+.deg{margin:0;font:500 15px "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--mute)}
+.and{margin:10px 0 2px;font-size:22px;font-weight:700;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,250,247,.9);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.chip svg{color:var(--rose)}
+.cd{display:inline-flex;gap:0;margin:6px 0 18px;border-radius:18px;background:rgba(255,250,247,.9);border:1px solid var(--line);overflow:hidden}
+.cd div{width:72px;padding:10px 0 8px}.cd div+div{border-left:1px solid var(--line)}
+.cd b{display:block;font:600 26px/1.1 "Cormorant Garamond",serif;color:var(--plum)}.cd small{font-size:11px;color:var(--mute)}
+/* couple */
+.pair{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+@media(min-width:620px){.pair{grid-template-columns:1fr 1fr}}
+.person{padding:18px 18px 22px;text-align:center}
+.arch{position:relative;border-radius:999px 999px 18px 18px;overflow:hidden;border:2px solid rgba(196,154,69,.55);padding:6px;background:linear-gradient(180deg,#f7e2c3,#f3d6dd)}
+.arch img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 14px 14px}
+.arch .tagp{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:6px 16px;border-radius:999px;background:rgba(255,250,247,.95);font:600 11px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--plum)}
+.person h3{margin:14px 0 0;font-size:22px;font-weight:800;color:var(--plum);line-height:1.6}
+.person .job{margin:2px 0 0;font:italic 500 14px "Cormorant Garamond",serif;color:var(--mute)}
+.quote{margin-top:22px;padding:30px 24px;text-align:center}
+.heart{width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--rose);background:#fff}
+.quote p{margin:0;font-size:14.5px;line-height:2.05;color:var(--ink)}
+/* invitation */
+.inv{margin-top:24px;padding:34px 22px 26px;text-align:center}
+.inv .para{font-size:14.5px;line-height:2.15;color:var(--ink);margin:0 auto 20px;max-width:720px}
+.inv .para b{color:var(--plum);font-weight:800}
+.nbox{display:inline-block;min-width:min(330px,100%);padding:14px 22px;border-radius:16px;background:#fff;border:1px solid var(--line);margin:4px 0}
+.nbox h3{margin:0;font-size:22px;font-weight:800;color:var(--plum);line-height:1.6}
+.nbox p{margin:0;font:500 14px "Cormorant Garamond",serif;color:var(--rose)}.nbox small{display:block;font:italic 500 13px "Cormorant Garamond",serif;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.facts div{padding:16px 6px}.facts div+div{border-left:1px solid var(--line)}
+.facts .ic{width:38px;height:38px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold)}
+.facts small{display:block;font-size:11px;color:var(--mute)}.facts b{display:block;font-size:13px;color:var(--plum);line-height:1.7;margin-top:2px}
+@media(max-width:420px){.facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--line)}}
+/* schedule */
+.sched{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+@media(min-width:760px){.sched{grid-template-columns:.95fr 1.3fr}}
+.info{padding:26px 22px}
+.info .sm{margin:0;font:600 11px "Cormorant Garamond",serif;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.info h3{margin:4px 0 0;font-size:22px;font-weight:800;color:var(--plum);line-height:1.6}
+.info .city{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.row{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-align:left}
+.row .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--rose)}
+.row b{display:block;font-size:13.5px;color:var(--plum);font-weight:700}.row span{font-size:13px;color:var(--mute);line-height:1.7}
+.row .en{font:500 14px "Cormorant Garamond",serif;color:var(--ink)}
+.info .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.info .btns .btn{grid-column:1/-1}
+.tl{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:14px;padding:18px 18px;text-align:left}
+.step .no{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(196,154,69,.5);font:600 13px "Cormorant Garamond",serif;color:var(--gold);background:#fff}
+.step .tm{display:inline-block;padding:2px 10px;border-radius:999px;background:#fbf0d9;border:1px solid rgba(196,154,69,.4);font:600 11px "Cormorant Garamond",serif;color:#9a7428}
+.step h4{margin:6px 0 2px;font-size:16px;font-weight:800;color:var(--plum);line-height:1.6}
+.step p{margin:0;font-size:13px;line-height:1.85;color:var(--mute)}
+/* gallery */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.gi{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);padding:5px;background:#fff;box-shadow:0 12px 30px rgba(110,35,70,.1);cursor:zoom-in}
+.gi img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.gi span{position:absolute;left:12px;bottom:12px;right:12px;width:max-content;max-width:calc(100% - 24px);padding:5px 12px;border-radius:999px;background:rgba(255,250,247,.94);font-size:11.5px;color:var(--plum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi .ex{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,247,.9);color:var(--plum)}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(43,16,29,.88);display:none;align-items:center;justify-content:center;padding:20px}
+#lb.show{display:flex}#lb img{max-width:100%;max-height:82vh;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,250,247,.92);color:var(--plum);font-size:20px}
+#lbX{top:calc(var(--top) + 16px);right:16px}#lbP{left:12px;top:50%}#lbN{right:12px;top:50%}
+/* gift */
+.gift{margin-top:24px;padding:30px 22px;text-align:center;max-width:460px;margin-left:auto;margin-right:auto}
+.qrbox{width:min(220px,64vw);margin:16px auto;padding:12px;border-radius:18px;background:#fff;border:1px solid rgba(196,154,69,.5)}
+.qrbox img{display:block;width:100%;height:auto}
+.acct{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--plum)}
+.acct b{font:600 18px "Cormorant Garamond",serif;letter-spacing:.06em}
+/* wishes */
+.form{max-width:520px;margin:24px auto 0;padding:26px 20px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.form label{font-size:13px;color:var(--mute)}
+.form input,.form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:15px "Noto Serif Myanmar",Padauk,serif}
+.form textarea{min-height:90px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--plum);font-size:14px}
+.seg button.on{background:linear-gradient(135deg,#d97c9c,#a8456c);color:#fff;border-color:transparent;font-weight:600}
+.cnt{display:flex;align-items:center;gap:12px}.cnt label{flex:1}
+.cnt button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--plum);font-size:20px}
+.cnt b{font:600 22px "Cormorant Garamond",serif;min-width:24px;text-align:center;color:var(--plum)}
+.wlist{max-width:520px;margin:18px auto 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.wl-h{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 0;font-size:13px;color:var(--mute)}
+.wi{display:flex;gap:12px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px rgba(110,35,70,.06);animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wi .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(135deg,#e9a0b6,#b14f77)}
+.wi b{display:block;font-size:14.5px;color:var(--plum);line-height:1.6}
+.wi .meta{font-size:11px;color:var(--mute)}
+.wi .bd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:10.5px;background:#fbe8ee;color:var(--rose);vertical-align:middle}
+.wi .bd.no{background:#f1ece6;color:var(--mute)}
+.wi p{margin:4px 0 0;font-size:14px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.wempty{padding:18px;border-radius:18px;border:1px dashed var(--line);text-align:center;font-size:13px;color:var(--mute)}
+#sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fffaf7;border-radius:22px 22px 0 0;padding:20px 20px calc(var(--bot) + 22px);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(110,35,70,.2);text-align:center;max-width:560px;margin:0 auto}
+#sheet.show{transform:none;visibility:visible}#sheet h3{margin:0 0 6px;font-size:18px;color:var(--plum)}#sheet p{margin:0 0 12px;font-size:13px;color:var(--mute);line-height:1.8}
+#sheet .opts{display:grid;gap:8px}#sheet .opts a,#sheet .opts button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--plum);text-decoration:none;font-size:15px;font-weight:600}
+#sheet .opts .v{background:#7360f2;color:#fff;border-color:#7360f2}
+#veil{position:fixed;inset:0;background:rgba(43,16,29,.35);z-index:69;opacity:0;pointer-events:none;transition:opacity .3s}#veil.show{opacity:1;pointer-events:auto}
+footer{position:relative;z-index:2;text-align:center;padding:40px 18px calc(var(--bot) + 60px)}
+footer .ty{font:400 54px/1.1 "Great Vibes",cursive;color:var(--plum);margin:8px 0}
+footer .nm{font-size:16px;font-weight:700;color:var(--plum);line-height:1.8}
+footer small{display:block;margin-top:14px;font:500 12px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:calc(var(--bot) + 24px);transform:translate(-50%,20px);z-index:80;padding:10px 18px;border-radius:999px;background:var(--plum);color:#fff;font-size:13px;opacity:0;transition:.3s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#openBtn::after{animation:none}}
+</style>
+</head>
+<body class="locked">
+<div id="bgfx"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".35" stop-color="#d9b05a"/><stop offset=".6" stop-color="#f6dc94"/><stop offset="1" stop-color="#a87b2a"/></linearGradient>
+ <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3ea"/><stop offset=".4" stop-color="#e59bb2"/><stop offset=".65" stop-color="#f8cfdb"/><stop offset="1" stop-color="#b9607f"/></linearGradient>
+ <linearGradient id="gDia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e8f1fb"/><stop offset="1" stop-color="#c7d6ea"/></linearGradient>
+ <linearGradient id="bGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7ad"/><stop offset=".5" stop-color="#e0b75d"/><stop offset="1" stop-color="#a97b28"/></linearGradient>
+ <linearGradient id="bPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3df"/><stop offset=".5" stop-color="#ec93b0"/><stop offset="1" stop-color="#c45a80"/></linearGradient>
+ <linearGradient id="bPeach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0cc"/><stop offset=".5" stop-color="#f2ab8e"/><stop offset="1" stop-color="#cf7b63"/></linearGradient>
+  
+ <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6a6"/><stop offset=".45" stop-color="#d4a84c"/><stop offset=".7" stop-color="#b7862f"/><stop offset="1" stop-color="#e9c878"/></linearGradient>
+ <linearGradient id="au2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#c99a3e"/><stop offset="1" stop-color="#8a621c"/></linearGradient>
+ <filter id="emb" x="-10%" y="-10%" width="120%" height="120%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+  <feSpecularLighting in="b" surfaceScale="3.2" specularConstant="1" specularExponent="22" lighting-color="#fff7dc" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+  <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0" result="lit"/>
+  <feDropShadow in="lit" dx="0" dy="2.5" stdDeviation="2.2" flood-color="#6e3a1a" flood-opacity=".35"/>
+ </filter>
+ <g id="bird">
+  <!-- kanote tail flames -->
+  <g fill="url(#au)">
+   <path d="M86 150c-14-6-26-20-30-38-3-14 2-28 12-34-4 10-2 20 6 26 2-12 10-20 20-22-6 8-6 18 0 26 2-10 8-16 16-18-4 8-4 16 2 22z"/>
+   <path d="M80 160c-20-2-36-14-44-32-6-14-4-28 4-36 0 12 6 20 14 24-2-12 4-22 12-26-4 10-2 20 6 26 0-8 4-14 10-16-2 10 2 18 8 22z"/>
+   <path d="M80 170c-22 4-42-4-54-20-8-12-10-26-4-36 3 11 10 18 19 20-5-11-2-22 6-28-2 11 2 20 10 24-1-8 2-15 8-18 0 10 5 17 12 20z"/>
+  </g>
+  <!-- body -->
+  <path d="M80 176c0-22 18-38 40-38 10 0 18 4 24 10 4 6 4 16-2 24-8 12-26 20-44 18-10-1-18-6-18-14z" fill="url(#au)"/>
+  <!-- wing feathers (scalloped rows) -->
+  <g fill="url(#au2)">
+   <path d="M90 168c4-12 16-20 30-20 8 0 14 3 18 8-6-1-12 1-16 5 6 0 10 2 13 6-7-1-13 1-17 6 5 1 8 3 10 6-9 0-17 2-23 7-6-4-12-10-15-18z"/>
+  </g>
+  <g fill="none" stroke="#fff3cf" stroke-width=".8" opacity=".8"><path d="M98 166c6-6 14-9 22-9M102 172c6-5 12-7 19-7M107 178c5-3 10-5 15-5"/></g>
+  <!-- neck & head -->
+  <path d="M136 152C124 140 114 124 117 106 120 92 132 86 140 80" fill="none" stroke="url(#au)" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="143" cy="76" rx="9.5" ry="7.5" transform="rotate(-8 143 76)" fill="url(#au)"/>
+  <path d="M151 73l11 3.5-11 4z" fill="url(#au2)"/>
+  <circle cx="146" cy="74.5" r="1.7" fill="#5a3410"/>
+  <!-- crest plume kanote, flowing back -->
+  <path d="M137 70c-6-8-16-10-22-6-5 3-5 9-1 11 1-5 5-7 9-6-6 2-8 7-6 12 2-5 7-7 11-6-5 3-6 8-4 12 3-6 9-9 15-9-1-4-1-6-2-8z" fill="url(#au)"/>
+  <!-- legs & lotus -->
+  
+ </g>
+ <g id="kanote" style="display:none">
+  <path d="M0 0c10-2 18 4 18 12 0 6-6 9-10 6 4-1 5-5 2-7-4-3-10 0-10 6 0 10 12 16 24 12" fill="none" stroke="url(#au)" stroke-width="2.6" stroke-linecap="round"/>
+ </g>
+
+ <symbol id="ringsym" viewBox="0 0 300 230"><circle cx="150" cy="112" r="58" fill="#fffaf5" stroke="url(#au)" stroke-width="2.2"/><circle cx="150" cy="112" r="53" fill="none" stroke="url(#au)" stroke-width=".8" opacity=".8"/><circle cx="150" cy="112" r="74" fill="none" stroke="#7a9a55" stroke-width="1.4"/><ellipse cx="215.9" cy="116.0" rx="3.2" ry="8" transform="rotate(-35 215.9 116.0)" fill="#6f9450"/><ellipse cx="231.9" cy="116.9" rx="3.2" ry="8" transform="rotate(35 231.9 116.9)" fill="#86ad5c"/><ellipse cx="205.1" cy="148.4" rx="3.2" ry="8" transform="rotate(-5 205.1 148.4)" fill="#6f9450"/><ellipse cx="218.4" cy="157.2" rx="3.2" ry="8" transform="rotate(65 218.4 157.2)" fill="#86ad5c"/><ellipse cx="179.5" cy="171.0" rx="3.2" ry="8" transform="rotate(25 179.5 171.0)" fill="#6f9450"/><ellipse cx="186.7" cy="185.3" rx="3.2" ry="8" transform="rotate(95 186.7 185.3)" fill="#86ad5c"/><ellipse cx="146.0" cy="177.9" rx="3.2" ry="8" transform="rotate(55 146.0 177.9)" fill="#6f9450"/><ellipse cx="145.1" cy="193.9" rx="3.2" ry="8" transform="rotate(125 145.1 193.9)" fill="#86ad5c"/><ellipse cx="113.6" cy="167.1" rx="3.2" ry="8" transform="rotate(85 113.6 167.1)" fill="#6f9450"/><ellipse cx="104.8" cy="180.4" rx="3.2" ry="8" transform="rotate(155 104.8 180.4)" fill="#86ad5c"/><ellipse cx="91.0" cy="141.5" rx="3.2" ry="8" transform="rotate(115 91.0 141.5)" fill="#6f9450"/><ellipse cx="76.7" cy="148.7" rx="3.2" ry="8" transform="rotate(185 76.7 148.7)" fill="#86ad5c"/><ellipse cx="84.1" cy="108.0" rx="3.2" ry="8" transform="rotate(145 84.1 108.0)" fill="#6f9450"/><ellipse cx="68.1" cy="107.1" rx="3.2" ry="8" transform="rotate(215 68.1 107.1)" fill="#86ad5c"/><ellipse cx="94.9" cy="75.6" rx="3.2" ry="8" transform="rotate(175 94.9 75.6)" fill="#6f9450"/><ellipse cx="81.6" cy="66.8" rx="3.2" ry="8" transform="rotate(245 81.6 66.8)" fill="#86ad5c"/><ellipse cx="120.5" cy="53.0" rx="3.2" ry="8" transform="rotate(205 120.5 53.0)" fill="#6f9450"/><ellipse cx="113.3" cy="38.7" rx="3.2" ry="8" transform="rotate(275 113.3 38.7)" fill="#86ad5c"/><ellipse cx="154.0" cy="46.1" rx="3.2" ry="8" transform="rotate(235 154.0 46.1)" fill="#6f9450"/><ellipse cx="154.9" cy="30.1" rx="3.2" ry="8" transform="rotate(305 154.9 30.1)" fill="#86ad5c"/><ellipse cx="186.4" cy="56.9" rx="3.2" ry="8" transform="rotate(265 186.4 56.9)" fill="#6f9450"/><ellipse cx="195.2" cy="43.6" rx="3.2" ry="8" transform="rotate(335 195.2 43.6)" fill="#86ad5c"/><ellipse cx="209.0" cy="82.5" rx="3.2" ry="8" transform="rotate(295 209.0 82.5)" fill="#6f9450"/><ellipse cx="223.3" cy="75.3" rx="3.2" ry="8" transform="rotate(365 223.3 75.3)" fill="#86ad5c"/><g transform="translate(224.0 112.0) rotate(0)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="222.9" cy="124.8" rx="3.0" ry="6.8" transform="rotate(100 222.9 124.8)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(219.5 137.3) rotate(46)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="214.1" cy="149.0" rx="3.0" ry="6.8" transform="rotate(120 214.1 149.0)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(206.7 159.6) rotate(92)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="197.6" cy="168.7" rx="3.0" ry="6.8" transform="rotate(140 197.6 168.7)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(187.0 176.1) rotate(138)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="175.3" cy="181.5" rx="3.0" ry="6.8" transform="rotate(160 175.3 181.5)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(162.8 184.9) rotate(184)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="150.0" cy="186.0" rx="3.0" ry="6.8" transform="rotate(180 150.0 186.0)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(137.2 184.9) rotate(230)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="124.7" cy="181.5" rx="3.0" ry="6.8" transform="rotate(200 124.7 181.5)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(113.0 176.1) rotate(276)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="102.4" cy="168.7" rx="3.0" ry="6.8" transform="rotate(220 102.4 168.7)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(93.3 159.6) rotate(322)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="85.9" cy="149.0" rx="3.0" ry="6.8" transform="rotate(240 85.9 149.0)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(80.5 137.3) rotate(368)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="77.1" cy="124.8" rx="3.0" ry="6.8" transform="rotate(260 77.1 124.8)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(76.0 112.0) rotate(414)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="77.1" cy="99.2" rx="3.0" ry="6.8" transform="rotate(280 77.1 99.2)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(80.5 86.7) rotate(460)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="85.9" cy="75.0" rx="3.0" ry="6.8" transform="rotate(300 85.9 75.0)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(93.3 64.4) rotate(506)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="102.4" cy="55.3" rx="3.0" ry="6.8" transform="rotate(320 102.4 55.3)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(113.0 47.9) rotate(552)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="124.7" cy="42.5" rx="3.0" ry="6.8" transform="rotate(340 124.7 42.5)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(137.2 39.1) rotate(598)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="150.0" cy="38.0" rx="3.0" ry="6.8" transform="rotate(360 150.0 38.0)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(162.8 39.1) rotate(644)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="175.3" cy="42.5" rx="3.0" ry="6.8" transform="rotate(380 175.3 42.5)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(187.0 47.9) rotate(690)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="197.6" cy="55.3" rx="3.0" ry="6.8" transform="rotate(400 197.6 55.3)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(206.7 64.4) rotate(736)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="214.1" cy="75.0" rx="3.0" ry="6.8" transform="rotate(420 214.1 75.0)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(219.5 86.7) rotate(782)"><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(0)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(72)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(144)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(216)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><ellipse cy="-5.8" rx="3.6" ry="6.5" transform="rotate(288)" fill="#fffdf6" stroke="#e2cfbd" stroke-width=".6"/><circle r="2.1" fill="#f2cf6b"/></g><ellipse cx="222.9" cy="99.2" rx="3.0" ry="6.8" transform="rotate(440 222.9 99.2)" fill="#fffaf0" stroke="#e2cfbd" stroke-width=".6"/><g transform="translate(150 186)"><path d="M0 0c-10-10-26-10-26 0s16 10 26 0c10-10 26-10 26 0s-16 10-26 0z" fill="url(#au)" stroke="#a87b2a" stroke-width=".6"/><path d="M-3 2l-8 22 7-4 4 7zM3 2l8 22-7-4-4 7z" fill="url(#au)"/><circle r="4.5" fill="url(#au2)"/></g><path d="M150 104c-8-12-27-9-27 6 0 12 15 21 27 30 12-9 27-18 27-30 0-15-19-18-27-6z" fill="url(#au2)" stroke="#a87b2a" stroke-width=".8"/><path d="M134 108c1-5 6-8 11-6" stroke="#fff6d8" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#e2b84f"><path d="M150 72l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></symbol>
+ <radialGradient id="rsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a1030" stop-opacity=".25"/></radialGradient>
+ <symbol id="ic-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></g></symbol>
+ <symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></g></symbol>
+ <symbol id="ic-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+ <symbol id="ic-shirt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-1 2-2.4 3-4 3s-3-1-4-3z"/></g></symbol>
+ <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+ <symbol id="orn" viewBox="0 0 40 12"><path d="M2 6h10M28 6h10" stroke="currentColor"/><path d="M20 1l5 5-5 5-5-5z" fill="none" stroke="currentColor"/><circle cx="20" cy="6" r="1.4" fill="currentColor"/></symbol>
+</defs></svg>
+
+<!-- opening gate -->
+<div id="gate" role="dialog" aria-label="ဖိတ်စာ"><svg class="garland" data-g viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <svg class="rings" viewBox="0 0 300 230"><use href="#ringsym"/></svg>
+ <p class="title">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</p>
+ <div><div class="nm" id="gtG"></div><div class="amp" style="font:700 22px 'Noto Serif Myanmar',Padauk,serif;margin:6px 0">နှင့်</div><div class="nm" id="gtB"></div></div>
+ <div class="gc">ချစ်ခင်လေးစားရပါသော<b class="gname">ဧည့်သည်တော်</b>ခင်ဗျာ / ရှင့်</div>
+ <button class="btn" id="openBtn">ဖိတ်စာ ဖွင့်ရန် နှိပ်ပါ</button>
+</div>
+
+<header id="top">
+ <div class="badge"><i id="bdMono" aria-hidden="true"><svg width="20" height="20" viewBox="-12 -12 24 24"><g fill="#fff"><ellipse cy="-5.5" rx="3.2" ry="5.6" transform="rotate(0)"/><ellipse cy="-5.5" rx="3.2" ry="5.6" transform="rotate(72)"/><ellipse cy="-5.5" rx="3.2" ry="5.6" transform="rotate(144)"/><ellipse cy="-5.5" rx="3.2" ry="5.6" transform="rotate(216)"/><ellipse cy="-5.5" rx="3.2" ry="5.6" transform="rotate(288)"/></g><circle r="2" fill="#f2cf6b"/></svg></i><span id="bdDate"></span></div>
+ <nav id="nav" aria-label="Sections"><div class="pillnav">
+  <a href="#home" class="on">မောင်နှံ</a><a href="#invite">ဖိတ်ကြားလွှာ</a><a href="#when">အချိန်/နေရာ</a><a href="#gallery">ဓာတ်ပုံများ</a><a href="#gift">လက်ဖွဲ့ (MMQR)</a><a href="#wish">ဆုတောင်း</a>
+ </div></nav>
+ <button id="mute" aria-label="သီချင်း ပိတ်ရန်"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteX" d="M17 9l4 6M21 9l-4 6" style="display:none"/><path id="muteW" d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button>
+</header>
+
+<main>
+ <!-- HOME -->
+ <section id="home"><svg class="garland" data-g viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap center">
+  <div class="card guestcard rv"><span class="cnr a"></span><span class="cnr b"></span><span class="cnr c"></span><span class="cnr d"></span>ချစ်ခင်လေးစားရပါသော<br><b class="gname">ဧည့်သည်တော်</b> ခင်ဗျာ / ရှင့်</div>
+  <div class="hero-t rv">
+   <svg class="bgrings" viewBox="0 0 300 230"><use href="#ringsym"/></svg>
+   <p class="lbl">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</p>
+   <h1 class="bigname" id="hG"></h1><p class="deg" id="hGd"></p>
+   <p class="and">နှင့်</p>
+   <h1 class="bigname" id="hB"></h1><p class="deg" id="hBd"></p>
+  </div>
+  <div class="div rv"><svg width="40" height="12"><use href="#orn"/></svg></div>
+  <p class="sub rv" id="hMm"></p>
+  <div class="chips rv"><span class="chip"><svg width="16" height="16"><use href="#ic-cal"/></svg><span id="hDate"></span></span><span class="chip"><svg width="16" height="16"><use href="#ic-pin"/></svg><span id="hVenue"></span></span></div>
+  <div class="cd rv" aria-label="မင်္ဂလာနေ့သို့ ကျန်ရှိချိန်"><div><b id="cdD">0</b><small>ရက်</small></div><div><b id="cdH">0</b><small>နာရီ</small></div><div><b id="cdM">0</b><small>မိနစ်</small></div><div><b id="cdS">0</b><small>စက္ကန့်</small></div></div><br>
+  <a class="btn out rv" href="#couple">ဖိတ်စာအသေးစိတ် ကြည့်ရှုရန် ⌄</a>
+ </div></section>
+
+ <!-- COUPLE -->
+ <section id="couple"><div class="wrap center">
+  <svg class="rings rv" viewBox="0 0 300 230"><use href="#ringsym"/></svg>
+  <span class="kicker rv">The Happy Couple</span>
+  <h2 class="h2 rv">မင်္ဂလာမောင်နှံ</h2>
+  <p class="sub rv">နှစ်ဦးသား ချစ်ခြင်းမေတ္တာ ခရီးလမ်း</p>
+  <div class="pair">
+   <div class="card person rv"><span class="cnr a"></span><span class="cnr b"></span><div class="arch"><img id="pG" alt="Groom"><span class="tagp">THE GROOM · သတို့သား</span></div><h3 id="pGn"></h3><p class="deg" id="pGd"></p><p class="job" id="pGj"></p></div>
+   <div class="card person rv"><span class="cnr a"></span><span class="cnr b"></span><div class="arch"><img id="pB" alt="Bride"><span class="tagp">THE BRIDE · သတို့သမီး</span></div><h3 id="pBn"></h3><p class="deg" id="pBd"></p><p class="job" id="pBj"></p></div>
+  </div>
+  <div class="card quote rv"><svg class="jascorner l" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><svg class="jascorner r" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><span class="cnr a"></span><span class="cnr b"></span><span class="cnr c"></span><span class="cnr d"></span><div class="heart"><svg width="20" height="20"><use href="#ic-heart"/></svg></div><div class="div"><svg width="40" height="12"><use href="#orn"/></svg></div><p id="quote"></p></div>
+ </div></section>
+
+ <!-- INVITATION -->
+ <section id="invite"><div class="wrap center">
+  <span class="kicker rv">Formal Invitation</span>
+  <h2 class="h2 rv">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</h2>
+  <div class="div rv"><svg width="40" height="12"><use href="#orn"/></svg></div>
+  <div class="card inv rv"><svg class="jascorner l" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><svg class="jascorner r" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><span class="cnr a"></span><span class="cnr b"></span><span class="cnr c"></span><span class="cnr d"></span>
+   <p class="para" id="para"></p>
+   <div class="nbox"><h3 id="iG"></h3><p id="iGd"></p><small id="iGj"></small></div>
+   <p class="and">နှင့်</p>
+   <div class="nbox"><h3 id="iB"></h3><p id="iBd"></p><small id="iBj"></small></div>
+   <div class="div"><svg width="40" height="12"><use href="#orn"/></svg></div>
+   <div class="facts">
+    <div><div class="ic"><svg width="18" height="18"><use href="#ic-cal"/></svg></div><small>ရက်စွဲ</small><b id="fDate"></b></div>
+    <div><div class="ic"><svg width="18" height="18"><use href="#ic-clock"/></svg></div><small>အချိန်</small><b id="fTime"></b></div>
+    <div><div class="ic"><svg width="18" height="18"><use href="#ic-pin"/></svg></div><small>နေရာ</small><b id="fVenue"></b></div>
+   </div>
+  </div>
+ </div></section>
+
+ <!-- WHEN & WHERE -->
+ <section id="when"><div class="wrap center">
+  <span class="kicker rv">When &amp; Where</span>
+  <h2 class="h2 rv">အခမ်းအနား အချိန်နှင့် နေရာ</h2>
+  <div class="div rv"><svg width="40" height="12"><use href="#orn"/></svg></div>
+  <p class="sub rv" id="whenSub"></p>
+  <div class="sched">
+   <div class="card info rv"><svg class="jascorner l" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><svg class="jascorner r" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><span class="cnr a"></span><span class="cnr b"></span>
+    <p class="sm">Ceremony &amp; Reception</p><h3 id="wVenue"></h3><p class="city" id="wCity"></p>
+    <div class="row"><span class="ic"><svg width="16" height="16"><use href="#ic-clock"/></svg></span><div><b id="wDate"></b><span id="wTime"></span><br><span id="wMm" style="color:var(--gold)"></span></div></div>
+    <div class="row"><span class="ic"><svg width="16" height="16"><use href="#ic-pin"/></svg></span><div><b id="wVenue2"></b><span id="wCity2"></span></div></div>
+    <div class="row"><span class="ic"><svg width="16" height="16"><use href="#ic-shirt"/></svg></span><div><b>Dress Code</b><span class="en" id="wDress"></span></div></div>
+    <div class="btns"><a class="btn" id="mapBtn" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#ic-pin"/></svg>Google Maps တွင် လမ်းညွှန်ကြည့်မည်</a><a class="btn out" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button class="btn out" id="icsBtn">Save (.ics)</button></div>
+   </div>
+   <div class="tl" id="tl"></div>
+  </div>
+ </div></section>
+
+ <!-- GALLERY -->
+ <section id="gallery"><div class="wrap center">
+  <svg class="rings rv" viewBox="0 0 300 230" style="width:min(170px,44vw)"><use href="#ringsym"/></svg>
+  <span class="kicker rv">Captured Moments</span>
+  <h2 class="h2 rv">မင်္ဂလာအမှတ်တရ ဓာတ်ပုံများ</h2>
+  <div class="div rv"><svg width="40" height="12"><use href="#orn"/></svg></div>
+  <p class="sub rv">မင်္ဂလာမောင်နှံ၏ ချစ်ခြင်းမေတ္တာ အမှတ်တရ ပုံရိပ်လွှာများ (ဓာတ်ပုံများကို နှိပ်၍ အကြီးချဲ့ကြည့်ရှုနိုင်ပါသည်)</p>
+  <div class="grid" id="grid"></div>
+ </div></section>
+
+ <!-- GIFT -->
+ <section id="gift"><div class="wrap center">
+  <span class="kicker rv">Wedding Gift</span>
+  <h2 class="h2 rv">မင်္ဂလာလက်ဖွဲ့ (MMQR)</h2>
+  <div class="div rv"><svg width="40" height="12"><use href="#orn"/></svg></div>
+  <div class="card gift rv"><svg class="jascorner l" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><svg class="jascorner r" data-c viewBox="0 0 62 62" aria-hidden="true"></svg><span class="cnr a"></span><span class="cnr b"></span><span class="cnr c"></span><span class="cnr d"></span>
+   <p class="sub" id="giftNote"></p>
+   <div class="qrbox"><img id="qr" alt="MMQR"></div>
+   <p class="sub" id="giftBank" style="font-weight:600;color:var(--rose)"></p>
+   <p style="margin:4px 0 10px;font-size:15px;color:var(--plum);font-weight:700" id="giftName"></p>
+   <div class="acct"><b id="giftAcct"></b><button class="btn out" id="copyAcct" style="min-height:38px;padding:0 14px">ကူးယူရန်</button></div>
+  </div>
+ </div></section>
+
+ <!-- WISHES -->
+ <section id="wish"><div class="wrap center">
+  <span class="kicker rv">Wishes &amp; RSVP</span>
+  <h2 class="h2 rv">ဆုတောင်းမေတ္တာ</h2>
+  <div class="div rv"><svg width="40" height="12"><use href="#orn"/></svg></div>
+  <p class="sub rv">မင်္ဂလာမောင်နှံအတွက် ဆုတောင်းစကားနှင့် တက်ရောက်နိုင်မှုကို အကြောင်းကြားပေးပါ</p>
+  <div class="card form rv"><span class="cnr a"></span><span class="cnr b"></span>
+   <label for="rName">အမည်</label><input id="rName" autocomplete="name">
+   <div class="seg" role="group" aria-label="တက်ရောက်မှု"><button id="yes" class="on">✓ တက်ရောက်ပါမည်</button><button id="no">မတက်ရောက်နိုင်ပါ</button></div>
+   <div class="cnt" id="cntRow"><label>လာမည့် ဦးရေ</label><button id="minus" aria-label="လျှော့ရန်">−</button><b id="cnt">၁</b><button id="plus" aria-label="တိုးရန်">+</button></div>
+   <label for="wishTxt">ဆုတောင်းစကား</label><textarea id="wishTxt" placeholder="သာယာပျော်ရွှင်သော အိမ်ထောင်ရေး ဖြစ်ပါစေ…"></textarea>
+   <button class="btn" id="send" style="width:100%">ပေးပို့မည်</button>
+  </div>
+  <div class="wlist" id="wlist" aria-live="polite"><div class="wl-h"><span>ဆုတောင်းမေတ္တာများ</span><span id="wcount"></span></div><div id="witems"><div class="wempty">ဆုတောင်းစကားများ ဖွင့်နေပါသည်…</div></div></div>
+ </div></section>
+</main>
+
+<footer>
+ <svg class="rings" viewBox="0 0 300 230" style="width:min(150px,40vw)"><use href="#ringsym"/></svg>
+ <p class="ty">Thank you</p>
+ <div class="nm" id="ftN"></div>
+ <p class="sub" style="font-size:13px">နှစ်ဖက်မိဘများနှင့် မင်္ဂလာမောင်နှံတို့မှ ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။</p>
+ <small id="ftD"></small>
+</footer>
+
+<div id="lb" role="dialog" aria-label="ဓာတ်ပုံ"><img id="lbImg" alt=""><button id="lbX" aria-label="ပိတ်ရန်">✕</button><button id="lbP" aria-label="ရှေ့ပုံ">‹</button><button id="lbN" aria-label="နောက်ပုံ">›</button></div>
+<div id="veil"></div>
+<div id="sheet" role="dialog" aria-modal="true"><h3>ကျေးဇူးတင်ပါသည် 🙏</h3><p id="shP"></p><div class="opts" id="shO"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const toMM=s=>String(s).replace(/\d/g,d=>"၀၁၂၃၄၅၆၇၈၉"[d]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)};
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* floating decor: jasmine, thabyay leaves, rose petals, gold sparkles, hearts */
+(function(){const c=$("petals"),g=c.getContext("2d");if(reduce)return;let W,H,P=[];
+function sz(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)}sz();addEventListener("resize",sz);
+const small=innerWidth<600,R=Math.random,TAU=Math.PI*2;
+const mk=(k,init)=>{const o={k,x:R()*W,y:init?R()*H:(k==="heart"?H+20:-20),a:R()*TAU,va:(R()-.5)*.02,w:R()*TAU,t:R()*TAU};
+ if(k==="jas"){o.s=7+R()*6;o.v=.35+R()*.45}
+ if(k==="leaf"){o.s=9+R()*5;o.v=.4+R()*.45;o.va=(R()-.5)*.03}
+ if(k==="rose"){o.s=6+R()*5;o.v=.45+R()*.5;o.va=(R()-.5)*.04;o.c=["#e9879f","#f2a7b9","#d9667f","#c9385a","#f7c1cd"][R()*5|0]}
+ if(k==="spark"){o.s=1.5+R()*2.5;o.v=.08+R()*.15;o.y=init?R()*H:R()*H}
+ if(k==="heart"){o.s=5+R()*6;o.v=.25+R()*.3;o.c=["#e0607e","#e48aa6","#d9b05a","#c9385a"][R()*4|0]}
+ return o};
+const counts=small?{jas:18}:{jas:28};
+for(const k in counts)for(let i=0;i<counts[k];i++)P.push(mk(k,true));
+function jas(o){g.save();g.translate(o.x,o.y);g.rotate(o.a);g.globalAlpha=.92;for(let i=0;i<5;i++){g.rotate(TAU/5);g.beginPath();g.ellipse(0,-o.s*.55,o.s*.32,o.s*.6,0,0,TAU);g.fillStyle="#fffdf6";g.fill();g.strokeStyle="rgba(200,170,150,.35)";g.lineWidth=.6;g.stroke()}
+ g.beginPath();g.arc(0,0,o.s*.18,0,TAU);g.fillStyle="#f2cf6b";g.fill();g.restore()}
+function leaf(o){g.save();g.translate(o.x,o.y);g.rotate(o.a);g.globalAlpha=.85;const s=o.s;g.beginPath();g.moveTo(0,-s);g.quadraticCurveTo(s*.45,0,0,s);g.quadraticCurveTo(-s*.45,0,0,-s);
+ const gr=g.createLinearGradient(-s*.4,0,s*.4,0);gr.addColorStop(0,"#4f7a3e");gr.addColorStop(1,"#86ad5c");g.fillStyle=gr;g.fill();g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=.7;g.beginPath();g.moveTo(0,-s*.9);g.lineTo(0,s*.9);g.stroke();g.restore()}
+function rose(o){g.save();g.translate(o.x,o.y);g.rotate(o.a);g.scale(1,.75+.25*Math.sin(o.w*2));g.globalAlpha=.8;const s=o.s;g.beginPath();g.moveTo(0,s);g.bezierCurveTo(-s*1.1,s*.2,-s*.8,-s,0,-s*.6);g.bezierCurveTo(s*.8,-s,s*1.1,s*.2,0,s);g.fillStyle=o.c;g.fill();g.restore()}
+function spark(o){const tw=.35+.65*Math.abs(Math.sin(o.t));g.save();g.translate(o.x,o.y);g.globalAlpha=tw;const s=o.s*(1+tw);g.fillStyle="#f4d27e";g.beginPath();g.moveTo(0,-s*2.2);g.quadraticCurveTo(0,0,s*2.2,0);g.quadraticCurveTo(0,0,0,s*2.2);g.quadraticCurveTo(0,0,-s*2.2,0);g.quadraticCurveTo(0,0,0,-s*2.2);g.fill();
+ g.globalAlpha=tw*.35;g.beginPath();g.arc(0,0,s*2.4,0,TAU);g.fillStyle="#fff3c4";g.fill();g.restore()}
+function heart(o){g.save();g.translate(o.x,o.y);g.rotate(Math.sin(o.w)*.2);g.globalAlpha=.55;const s=o.s;g.beginPath();g.moveTo(0,s*.9);g.bezierCurveTo(-s*1.4,0,-s*.7,-s*1.1,0,-s*.35);g.bezierCurveTo(s*.7,-s*1.1,s*1.4,0,0,s*.9);g.fillStyle=o.c;g.fill();g.restore()}
+const draw={jas,leaf,rose,spark,heart};
+(function f(){g.clearRect(0,0,W,H);for(const o of P){o.w+=.016;o.t+=.04;o.a+=o.va;
+  if(o.k==="heart"){o.y-=o.v;o.x+=Math.sin(o.w)*.4;if(o.y<-30){Object.assign(o,mk("heart"))}}
+  else if(o.k==="spark"){o.y+=o.v;o.x+=Math.sin(o.w)*.15;if(o.y>H+10){o.y=-10;o.x=R()*W}}
+  else{o.y+=o.v;o.x+=Math.sin(o.w)*.6;if(o.y>H+30){Object.assign(o,mk(o.k));o.x=R()*W}}
+  draw[o.k](o)}requestAnimationFrame(f)})()})();
+
+window.__start=function(C){
+ const q=new URLSearchParams(location.search);const guest=(q.get("to")||"").trim()||C.defaultGuest||"ဧည့်သည်တော်";
+ document.querySelectorAll(".gname").forEach(e=>e.textContent=guest);$("rName").value=guest==="ဧည့်သည်တော်"?"":guest;
+ const G=C.groom,B=C.bride;const pd=d=>d?(/\(/.test(d)?d:`(${d})`):"";
+ $("gtG").textContent=G.name;$("gtB").textContent=B.name;$("bdDate").textContent=C.dateShort||"";
+ $("hG").textContent=G.name;$("hGd").textContent=pd(G.degree);$("hB").textContent=B.name;$("hBd").textContent=pd(B.degree);
+ $("hMm").textContent=C.mmDate;$("hDate").textContent=C.dateLine;$("hVenue").textContent=C.venue;
+ $("pG").src=G.photo;$("pB").src=B.photo;$("pGn").textContent=G.name;$("pBn").textContent=B.name;$("pGd").textContent=pd(G.degree);$("pBd").textContent=pd(B.degree);$("pGj").textContent=G.job||"";$("pBj").textContent=B.job||"";
+ $("quote").textContent="“ "+C.quote+" ”";
+ const map={gHome:G.home,gF:G.father,gM:G.mother,gN:G.name,bHome:B.home,bF:B.father,bM:B.mother,bN:B.name};
+ $("para").innerHTML=esc(C.inviteText).replace(/\{(\w+)\}/g,(m,k)=>/F|M|N$/.test(k)?`<b>${esc(map[k]||"")}</b>`:esc(map[k]||""));
+ $("iG").textContent=G.name;$("iGd").textContent=pd(G.degree);$("iGj").textContent=G.job?`(${G.job})`:"";$("iB").textContent=B.name;$("iBd").textContent=pd(B.degree);$("iBj").textContent=B.job?`(${B.job})`:"";
+ $("fDate").textContent=C.dateLine;$("fTime").textContent=C.timeLine;$("fVenue").textContent=C.venue;
+ $("whenSub").textContent=`${C.venueCity} ${C.venue} တွင် စည်ကားသိုက်မြိုက်စွာ ကျင်းပပြုလုပ်မည်ဖြစ်ပါသည်။`;
+ $("wVenue").textContent=C.venue;$("wCity").textContent=C.venueCity;$("wDate").textContent=C.dateLine;$("wTime").textContent=C.timeLine;$("wMm").textContent=C.mmDate;$("wVenue2").textContent=C.venue;$("wCity2").textContent=C.venueCity;$("wDress").textContent=C.dress;$("mapBtn").href=C.mapsUrl;
+ $("tl").innerHTML=(C.schedule||[]).map((s,i)=>`<div class="card step rv"><span class="no">${String(i+1).padStart(2,"0")}</span><div><span class="tm">${esc(s.time)}</span><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></div>`).join("");
+ const gal=C.gallery||[];$("grid").innerHTML=gal.map((g,i)=>`<div class="gi rv" data-i="${i}" role="button" tabindex="0" aria-label="${esc(g.cap)}"><img src="${esc(g.img)}" alt="${esc(g.cap)}" loading="lazy"><span>${esc(g.cap)}</span><i class="ex">⤢</i></div>`).join("");
+ const gf=C.gift||{};$("giftNote").textContent=gf.note||"";$("qr").src=gf.qr||"";$("giftBank").textContent=gf.bank||"";$("giftName").textContent=gf.name||"";$("giftAcct").textContent=gf.account||"";
+ $("copyAcct").onclick=()=>{try{navigator.clipboard.writeText((gf.account||"").replace(/\s/g,""));toast("ကူးယူပြီးပါပြီ ✓")}catch(_){}};
+ $("ftN").textContent=G.name+"  &  "+B.name;$("ftD").textContent=(C.dateShort||"")+" · "+C.venue;
+ document.title=G.name+" & "+B.name+" — မင်္ဂလာဖိတ်စာ";
+ /* time */
+ const start=new Date(C.start),end=new Date(C.end||C.start);
+ function tick(){let s=Math.max(0,(start-Date.now())/1000);$("cdD").textContent=toMM(Math.floor(s/86400));$("cdH").textContent=toMM(Math.floor(s%86400/3600));$("cdM").textContent=toMM(Math.floor(s%3600/60));$("cdS").textContent=toMM(Math.floor(s%60))}tick();setInterval(tick,1000);
+ const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),title=G.name+" & "+B.name+" မင်္ဂလာဧည့်ခံပွဲ",loc=C.venue+", "+C.venueCity;
+ $("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+z(start)+"/"+z(end)+"&location="+encodeURIComponent(loc);
+ $("icsBtn").onclick=()=>{const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding//MM","BEGIN:VEVENT","UID:"+Date.now()+"@wedding","DTSTAMP:"+z(new Date()),"DTSTART:"+z(start),"DTEND:"+z(end),"SUMMARY:"+title,"LOCATION:"+loc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="wedding.ics";document.body.appendChild(a);a.click();a.remove()};
+ /* lightbox */
+ let li=0;const show=i=>{li=(i+gal.length)%gal.length;$("lbImg").src=gal[li].img;$("lbImg").alt=gal[li].cap;$("lb").classList.add("show")};
+ $("grid").addEventListener("click",e=>{const t=e.target.closest(".gi");if(t)show(+t.dataset.i)});$("grid").addEventListener("keydown",e=>{const t=e.target.closest(".gi");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(+t.dataset.i)}});
+ $("lbX").onclick=()=>$("lb").classList.remove("show");$("lbP").onclick=()=>show(li-1);$("lbN").onclick=()=>show(li+1);$("lb").addEventListener("click",e=>{if(e.target.id==="lb")$("lb").classList.remove("show")});
+ addEventListener("keydown",e=>{if(!$("lb").classList.contains("show"))return;if(e.key==="Escape")$("lb").classList.remove("show");if(e.key==="ArrowRight")show(li+1);if(e.key==="ArrowLeft")show(li-1)});
+ /* rsvp */
+ let going=true,cnt=1;const setGo=v=>{going=v;$("yes").classList.toggle("on",v);$("no").classList.toggle("on",!v);$("cntRow").style.opacity=v?1:.35};
+ $("yes").onclick=()=>setGo(true);$("no").onclick=()=>setGo(false);
+ $("minus").onclick=()=>{cnt=Math.max(1,cnt-1);$("cnt").textContent=toMM(cnt)};$("plus").onclick=()=>{cnt=Math.min(10,cnt+1);$("cnt").textContent=toMM(cnt)};
+ /* wishes wall: shared via config.wishesApi (Google Sheet web app); falls back to this device */
+ const API=(C.wishesApi||"").trim(),LK="wishes_"+(C.version||"w");
+ let wishes=[];
+ const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return"ယခုလေးတင်";if(d<3600)return toMM(Math.floor(d/60))+" မိနစ်က";if(d<86400)return toMM(Math.floor(d/3600))+" နာရီက";return toMM(Math.floor(d/86400))+" ရက်က"};
+ function render(){const box=$("witems");$("wcount").textContent=wishes.length?toMM(wishes.length)+" ခု":"";
+  if(!wishes.length){box.innerHTML='<div class="wempty">ပထမဆုံး ဆုတောင်းမေတ္တာကို ပို့ပေးပါ 💗</div>';return}
+  box.innerHTML="";wishes.slice().sort((x,y)=>y.t-x.t).forEach(w=>{const d=document.createElement("div");d.className="wi";
+   const av=document.createElement("div");av.className="av";av.textContent=(w.name||"?").trim().charAt(0)||"♥";
+   const body=document.createElement("div");body.style.minWidth="0";const nm=document.createElement("b");nm.textContent=w.name||"ဧည့်သည်";
+   if(w.going!==undefined&&w.going!==""){const bd=document.createElement("span");const g=(w.going===true||w.going==="yes"||w.going==="TRUE");bd.className="bd"+(g?"":" no");bd.textContent=g?("တက်ရောက်မည်"+(w.count>1?" · "+toMM(w.count)+" ဦး":"")):"မတက်ရောက်နိုင်";nm.appendChild(bd)}
+   const meta=document.createElement("div");meta.className="meta";meta.textContent=w.t?ago(w.t):"";
+   const p=document.createElement("p");p.textContent=w.wish||"";body.append(nm,meta);if(w.wish)body.appendChild(p);d.append(av,body);box.appendChild(d)})}
+ const local=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(_){return[]}};
+ const saveLocal=w=>{try{const a=local();a.push(w);localStorage.setItem(LK,JSON.stringify(a.slice(-50)))}catch(_){}};
+ async function load(){if(!API){wishes=local();render();return}
+  const tm=setTimeout(()=>{if(!wishes.length){wishes=local();render()}},10000);
+  try{const r=await fetch(API+(API.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();clearTimeout(tm);
+   wishes=(Array.isArray(j)?j:j.wishes||[]).map(x=>({name:String(x.name||"").slice(0,60),wish:String(x.wish||"").slice(0,500),going:x.going,count:+x.count||1,t:+new Date(x.t||x.time||Date.now())}));render()}
+  catch(e){clearTimeout(tm);wishes=local();render()}}
+ load();if(API)setInterval(load,30000);
+ $("send").onclick=async()=>{const name=$("rName").value.trim()||(guest==="ဧည့်သည်တော်"?"":guest),w=$("wishTxt").value.trim();
+  if(!name){$("rName").focus();toast("အမည် ထည့်ပေးပါ");return}
+  if(!w&&!going){/* rsvp only */}
+  const item={name:name.slice(0,60),wish:w.slice(0,500),going:going?"yes":"no",count:going?cnt:0,t:Date.now()};
+  $("send").disabled=true;$("send").textContent="ပို့နေပါသည်…";
+  let ok=true;if(API){try{await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(item)})}catch(e){ok=false}}else saveLocal(item);
+  wishes.push(item);render();$("wishTxt").value="";$("send").disabled=false;$("send").textContent="ပေးပို့မည်";
+  toast(ok?"ဆုတောင်းမေတ္တာ ပို့ပြီးပါပြီ 💗":"ပို့၍ မရပါ — ပြန်ကြိုးစားပါ");$("wlist").scrollIntoView({behavior:"smooth",block:"start"})};
+ /* reveal + nav */
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+ const links=[...document.querySelectorAll("#nav a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ const setOn=i=>{links.forEach((a,k)=>a.classList.toggle("on",k===i));const a=links[i],p=a.parentElement;p.scrollTo({left:a.offsetLeft-p.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})};
+ let lastOn=0;addEventListener("scroll",()=>{const y=scrollY+innerHeight*.35;let i=0;secs.forEach((s,k)=>{if(s&&s.offsetTop<=y)i=k});if(i!==lastOn){lastOn=i;setOn(i)}},{passive:true});
+ /* music (original saung-style tune) */
+ let ac=null,master=null,bus=null,voices=[],loopT=null,playing=false;
+ const N={G3:55,A3:57,C4:60,D4:62,E4:64,G4:67,A4:69,C5:72,D5:74,E5:76,G5:79};
+ const mel=[["E5",1],["D5",.5],["C5",.5],["A4",1],["C5",1],["D5",1.5],["E5",.5],["G5",2],["E5",1],["D5",1],["C5",.5],["A4",.5],["G4",1],["A4",1],["C5",3],["D5",1],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",1.5],["A4",.5],["C5",2],["D5",1],["E5",1],["D5",.5],["C5",.5],["A4",1],["C5",4]];
+ const bass=["C4","G3","A3","E4","C4","G3","A3","G3"];const BEAT=.42;
+ function pluck(m,t,v,d){const f=440*Math.pow(2,(m-69)/12);[1,2.01].forEach((k,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=j?"sine":"triangle";o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*(j?.25:1),t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.05);voices.push(o)})}
+ function song(){let t=ac.currentTime+.15,t0=t;mel.forEach(([n,b])=>{pluck(N[n],t,.15,1.8);t+=b*BEAT});const tot=t-t0;bass.forEach((n,i)=>pluck(N[n]-12,t0+i*tot/bass.length,.11,2.6));loopT=setTimeout(()=>{voices=[];if(playing)song()},tot*1000)}
+ function stop(){clearTimeout(loopT);if(!ac)return;const now=ac.currentTime;voices.forEach(v=>{try{v.stop(now)}catch(_){}});voices=[];if(bus){try{bus.gain.setTargetAtTime(0,now,.05);const b=bus;setTimeout(()=>b.disconnect(),300)}catch(_){}}bus=null}
+ function setPlay(on){try{stop();if(on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!master){master=ac.createGain();master.gain.value=.8;const cv=ac.createConvolver(),len=ac.sampleRate*1.8,buf=ac.createBuffer(2,len,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}cv.buffer=buf;const wet=ac.createGain();wet.gain.value=.35;master.connect(ac.destination);master.connect(cv);cv.connect(wet);wet.connect(ac.destination)}ac.resume();bus=ac.createGain();bus.connect(master);playing=true;song()}else playing=false}catch(e){playing=false}
+  $("muteX").style.display=playing?"none":"";$("muteW").style.display=playing?"":"none";$("mute").setAttribute("aria-label",playing?"သီချင်း ပိတ်ရန်":"သီချင်း ဖွင့်ရန်")}
+ $("mute").onclick=()=>setPlay(!playing);
+ $("openBtn").onclick=()=>{setPlay(true);$("gate").classList.add("gone");document.body.classList.remove("locked");scrollTo(0,0)};
+};
+
+/* jasmine garlands & corner clusters */
+(function(){const NS="http://www.w3.org/2000/svg";
+ const flower=(x,y,r,rot)=>{let h=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot|0})">`;for(let i=0;i<5;i++)h+=`<ellipse cx="0" cy="${(-r*.55).toFixed(1)}" rx="${(r*.34).toFixed(1)}" ry="${(r*.62).toFixed(1)}" transform="rotate(${i*72})" fill="#fffdf6" stroke="#e6d6c6" stroke-width=".6"/>`;return h+`<circle r="${(r*.2).toFixed(1)}" fill="#f2cf6b"/></g>`};
+ const bud=(x,y,r,rot)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r*.32).toFixed(1)}" ry="${(r*.7).toFixed(1)}" transform="rotate(${rot|0} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#fffaf0" stroke="#e6d6c6" stroke-width=".6"/>`;
+ document.querySelectorAll("svg[data-g]").forEach(sv=>{let h="";const pt=t=>{const u=t<.5?t*2:(t-.5)*2,x0=t<.5?0:200,yA=t<.5?6:10,yB=t<.5?10:6;const x=x0+u*200,y=(1-u)*(1-u)*yA+2*(1-u)*u*48+u*u*yB;return[x,y]};
+  h+=`<path d="M0 6Q100 48 200 10Q300 48 400 6" fill="none" stroke="#7a9a55" stroke-width="1.6"/>`;
+  for(let i=0;i<=40;i++){const t=i/40,[x,y]=pt(t);if(i%4===0){h+=`<ellipse cx="${x}" cy="${y+3}" rx="3" ry="7" transform="rotate(${(i*37)%60-30} ${x} ${y+3})" fill="#6f9450"/>`}h+=i%2?bud(x,y+2,9,(i*53)%40-20):flower(x,y+2,8,i*29)}
+  for(const t of [.25,.75]){const [x,y]=pt(t);for(let k=0;k<3;k++){h+=`<path d="M${x} ${y+4}v${10+k*4}" stroke="#7a9a55" stroke-width=".8"/>`+flower(x+(k-1)*4,y+16+k*6,6,k*40)}}
+  sv.innerHTML=h});
+ document.querySelectorAll("svg[data-c]").forEach(sv=>{let h=`<path d="M8 54C16 34 30 18 54 8" fill="none" stroke="#7a9a55" stroke-width="1.2"/><ellipse cx="20" cy="40" rx="3" ry="7" transform="rotate(40 20 40)" fill="#6f9450"/><ellipse cx="40" cy="20" rx="3" ry="7" transform="rotate(60 40 20)" fill="#86ad5c"/>`;
+  h+=flower(14,46,9,10)+flower(28,30,10,40)+flower(46,14,8,70)+bud(36,36,9,40)+bud(22,22,8,-20);sv.innerHTML=h});
+})();
+fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>window.__start(c)).catch(()=>{document.querySelector("#gate .title").textContent="ဖိတ်စာ ဖွင့်၍ မရပါ — ပြန်ဖွင့်ကြည့်ပါ"});
+</script>
+</body>
+</html>
