@@ -73,6 +73,44 @@ nav#nav a.on{background:linear-gradient(135deg,#d97c9c,#b14f77);color:#fff}
 #home{position:relative}#home .garland{top:calc(var(--top) + 58px)}
 .jascorner{position:absolute;width:62px;height:62px;pointer-events:none;z-index:1}
 .jascorner.l{left:-8px;top:-10px}.jascorner.r{right:-8px;top:-10px;transform:scaleX(-1)}
+
+/* envelope gate */
+#gate{gap:12px}
+#gate .kick{font:400 26px/1 "Great Vibes",cursive;color:var(--gold);margin:0}
+.env{position:relative;width:min(340px,86vw);aspect-ratio:1.46;perspective:1200px;margin:34px 0 6px;filter:drop-shadow(0 18px 26px rgba(110,35,70,.22))}
+.env>*{position:absolute;left:0;right:0}
+.env .back{inset:0;border-radius:10px;background:linear-gradient(180deg,#e7b6c3,#f1cbd5);overflow:hidden}
+.env .back::before{content:"";position:absolute;inset:0 0 40%;background:var(--liner)}
+.liner{--liner:radial-gradient(circle at 50% 50%,#fffaf2 0 2.2px,transparent 2.6px) 0 0/22px 22px,radial-gradient(circle,#e9cf8f 0 1.2px,transparent 1.6px) 11px 11px/22px 22px,linear-gradient(160deg,#8a3459,#6e2346)}
+.env .letter{left:6%;right:6%;top:6%;height:88%;z-index:2;border-radius:8px;background:linear-gradient(180deg,#fffdf9,#fbf1ea);box-shadow:0 2px 10px rgba(110,35,70,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:10px 12px;
+ transition:transform 1s cubic-bezier(.2,.8,.2,1) .75s}
+.env .letter::before{content:"";position:absolute;inset:7px;border:1px solid rgba(196,154,69,.6);border-radius:5px;pointer-events:none}
+.env .letter::after{content:"";position:absolute;inset:10px;border:1px solid rgba(196,154,69,.28);border-radius:4px;pointer-events:none}
+.letter .lt{font-size:11px;color:var(--rose)}
+.letter .nm{font-size:clamp(16px,5vw,21px)!important;line-height:1.45!important}
+.letter .lamp{font-size:12px;color:var(--gold);font-weight:700}
+.letter .ld{font-size:11px;color:var(--mute);margin-top:4px}
+.env .pocket{inset:0;z-index:3;border-radius:10px;overflow:hidden;pointer-events:none}
+.pocket svg{width:100%;height:100%;display:block}
+.env .flap{top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.5,0,.3,1),z-index 0s .42s}
+.flap>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .ff{clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#f9e4e9,#f2cfd8);border-radius:10px 10px 0 0}
+.flap .ff svg{position:absolute;inset:0;width:100%;height:100%}
+.flap .ff{background:linear-gradient(180deg,#fdf0f2,#f6d9e0)!important}
+.flap .ff::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,transparent 60%,rgba(110,35,70,.08))}
+.flap .fb{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0);background:var(--liner)}
+.seal{position:absolute;left:50%;top:60%;z-index:5;width:70px;height:70px;margin:-35px 0 0 -35px;border:0;padding:0;background:none;transition:transform .45s ease,opacity .45s ease}
+.seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(90,50,10,.35))}
+.seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(196,154,69,.7);animation:ring 2s ease-out infinite}
+.hint{font-size:12px;color:var(--mute);margin:0}
+#gate.open .seal{transform:scale(1.35) rotate(-12deg);opacity:0;pointer-events:none}
+#gate.open .flap{transform:rotateX(180deg);z-index:1}
+#gate.open .letter{transform:translateY(-58%)}
+#gate.open .kick,#gate.open .title,#gate.open .hint,#gate.open #openBtn{opacity:0;pointer-events:none;transition:opacity .4s}
+#gate .gc{transition:opacity .6s}
+@media(max-height:620px){.env{width:min(290px,80vw);margin-top:22px}#gate .kick{display:none}}
+.env{margin-top:clamp(30px,9vh,70px)}
+@media(prefers-reduced-motion:reduce){.seal::after{animation:none}.env .flap,.env .letter{transition-duration:.01s;transition-delay:0s}}
 /* hero */
 #home{min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--top) + 76px)}
 .guestcard{display:inline-block;padding:12px 30px 14px;margin-bottom:18px;font-size:13px;color:var(--mute);line-height:1.8}
@@ -244,11 +282,25 @@ footer small{display:block;margin-top:14px;font:500 12px "Cormorant Garamond",se
 </defs></svg>
 
 <!-- opening gate -->
-<div id="gate" role="dialog" aria-label="ဖိတ်စာ"><svg class="garland" data-g viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"></svg>
- <svg class="rings" viewBox="0 0 300 230"><use href="#ringsym"/></svg>
+<div id="gate" class="liner" role="dialog" aria-label="ဖိတ်စာ"><svg class="garland" data-g viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <p class="kick">Wedding Invitation</p>
  <p class="title">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</p>
- <div><div class="nm" id="gtG"></div><div class="amp" style="font:700 22px 'Noto Serif Myanmar',Padauk,serif;margin:6px 0">နှင့်</div><div class="nm" id="gtB"></div></div>
+ <div class="env" id="env">
+  <div class="back"></div>
+  <div class="letter"><span class="lt">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</span><div class="nm" id="gtG"></div><span class="lamp">နှင့်</span><div class="nm" id="gtB"></div><span class="ld" id="gtD"></span></div>
+  <div class="pocket"><svg viewBox="0 0 340 233" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9ed"/><stop offset="1" stop-color="#f3d3dc"/></linearGradient><linearGradient id="pk2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dbe2"/><stop offset="1" stop-color="#fbe8ec"/></linearGradient></defs>
+   <path d="M0 0 L170 130 L0 233Z" fill="url(#pk2)"/><path d="M340 0 L170 130 L340 233Z" fill="url(#pk2)"/>
+   <path d="M0 233 L170 112 L340 233Z" fill="url(#pk)"/>
+   <path d="M0 233 L170 112 L340 233" fill="none" stroke="rgba(110,35,70,.12)" stroke-width="1.2"/><path d="M0 0 L170 130 M340 0 L170 130" stroke="rgba(110,35,70,.07)" stroke-width="1"/>
+   <path d="M12 221 L170 124 L328 221" fill="none" stroke="#c49a45" stroke-width=".8" opacity=".7"/>
+   <text x="170" y="214" text-anchor="middle" font-family="Great Vibes,cursive" font-size="17" fill="#b8893a" id="envDate"></text></svg></div>
+  <div class="flap"><div class="ff"><svg viewBox="0 0 340 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L170 140 L340 0" fill="none" stroke="rgba(110,35,70,.22)" stroke-width="2.4"/><path d="M14 4 L170 128 L326 4" fill="none" stroke="#c49a45" stroke-width="1" opacity=".75"/></svg></div><div class="fb"></div></div>
+  <button class="seal" id="seal" aria-label="ဖိတ်စာ ဖွင့်ရန်"><svg viewBox="-40 -40 80 80" aria-hidden="true"><defs><radialGradient id="wx" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".45" stop-color="#d9ad52"/><stop offset="1" stop-color="#9c6c22"/></radialGradient></defs>
+   <path d="M0-36C9-37 14-31 22-30 30-27 31-19 35-12 38-4 34 4 36 12 35 21 28 25 23 31 15 36 8 34 0 37-9 36-14 31-22 30-30 26-32 18-35 10-37 2-34-6-35-14-32-22-26-26-21-32-13-35-8-35 0-36Z" fill="url(#wx)"/>
+   <circle r="24" fill="none" stroke="#8d5f1a" stroke-width="1.2" opacity=".55"/><circle r="21" fill="none" stroke="#fbe7a6" stroke-width=".6" opacity=".6"/><g fill="#9a6a1c" opacity=".85"><ellipse cy="-7" rx="4" ry="7.2" transform="rotate(0)"/><ellipse cy="-7" rx="4" ry="7.2" transform="rotate(72)"/><ellipse cy="-7" rx="4" ry="7.2" transform="rotate(144)"/><ellipse cy="-7" rx="4" ry="7.2" transform="rotate(216)"/><ellipse cy="-7" rx="4" ry="7.2" transform="rotate(288)"/></g><circle r="2.6" fill="#f6dc93"/></svg></button>
+ </div>
  <div class="gc">ချစ်ခင်လေးစားရပါသော<b class="gname">ဧည့်သည်တော်</b>ခင်ဗျာ / ရှင့်</div>
+ <p class="hint">ရွှေတံဆိပ်ကို နှိပ်ပြီး ဖိတ်စာကို ဖွင့်ပါ</p>
  <button class="btn" id="openBtn">ဖိတ်စာ ဖွင့်ရန် နှိပ်ပါ</button>
 </div>
 
@@ -421,7 +473,7 @@ window.__start=function(C){
  const q=new URLSearchParams(location.search);const guest=(q.get("to")||"").trim()||C.defaultGuest||"ဧည့်သည်တော်";
  document.querySelectorAll(".gname").forEach(e=>e.textContent=guest);$("rName").value=guest==="ဧည့်သည်တော်"?"":guest;
  const G=C.groom,B=C.bride;const pd=d=>d?(/\(/.test(d)?d:`(${d})`):"";
- $("gtG").textContent=G.name;$("gtB").textContent=B.name;$("bdDate").textContent=C.dateShort||"";
+ $("gtG").textContent=G.name;$("gtB").textContent=B.name;$("gtD").textContent=C.dateLine||C.dateShort||"";$("envDate").textContent=C.dateShort||"";$("bdDate").textContent=C.dateShort||"";
  $("hG").textContent=G.name;$("hGd").textContent=pd(G.degree);$("hB").textContent=B.name;$("hBd").textContent=pd(B.degree);
  $("hMm").textContent=C.mmDate;$("hDate").textContent=C.dateLine;$("hVenue").textContent=C.venue;
  $("pG").src=G.photo;$("pB").src=B.photo;$("pGn").textContent=G.name;$("pBn").textContent=B.name;$("pGd").textContent=pd(G.degree);$("pBd").textContent=pd(B.degree);$("pGj").textContent=G.job||"";$("pBj").textContent=B.job||"";
@@ -499,7 +551,8 @@ window.__start=function(C){
  function setPlay(on){try{stop();if(on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!master){master=ac.createGain();master.gain.value=.8;const cv=ac.createConvolver(),len=ac.sampleRate*1.8,buf=ac.createBuffer(2,len,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}cv.buffer=buf;const wet=ac.createGain();wet.gain.value=.35;master.connect(ac.destination);master.connect(cv);cv.connect(wet);wet.connect(ac.destination)}ac.resume();bus=ac.createGain();bus.connect(master);playing=true;song()}else playing=false}catch(e){playing=false}
   $("muteX").style.display=playing?"none":"";$("muteW").style.display=playing?"":"none";$("mute").setAttribute("aria-label",playing?"သီချင်း ပိတ်ရန်":"သီချင်း ဖွင့်ရန်")}
  $("mute").onclick=()=>setPlay(!playing);
- $("openBtn").onclick=()=>{setPlay(true);$("gate").classList.add("gone");document.body.classList.remove("locked");scrollTo(0,0)};
+ let opened=false;const openEnv=()=>{if(opened)return;opened=true;setPlay(true);$("gate").classList.add("open");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;setTimeout(()=>{$("gate").classList.add("gone");document.body.classList.remove("locked");scrollTo(0,0)},rm?400:2600)};
+ $("openBtn").onclick=openEnv;$("seal").onclick=openEnv;
 };
 
 /* jasmine garlands & corner clusters */
