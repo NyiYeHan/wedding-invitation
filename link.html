@@ -3,41 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ဧည့်သည် Link ပြုလုပ်ရန်</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<title>ဧည့်သည် Link များ ပြုလုပ်ရန်</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0e2c23,#081a15);color:#f3e2a6;font-family:"Noto Serif Myanmar",Padauk,serif;display:flex;justify-content:center;padding:28px 16px}
-.box{width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
-h1{font-size:20px;margin:0 0 4px;color:#f3e2a6}
-p{margin:0;font-size:13px;line-height:1.8;color:#d9c991}
-input{padding:13px 14px;border-radius:12px;border:1px solid #cfa955;background:#fbf6ea;color:#2b2117;font:16px "Noto Serif Myanmar",Padauk,serif}
+:root{--plum:#6e2346;--rose:#c9638a;--line:#efd2da;--card:#fffaf7;--mute:#8d6676}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#fdf4f5,#f9e7ea);color:#4b2236;font-family:"Noto Serif Myanmar",Padauk,serif;padding:24px 14px 60px}
+.box{width:min(640px,100%);margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:21px;color:var(--plum)}
+p{margin:0;font-size:13px;line-height:1.8;color:var(--mute)}
+textarea{width:100%;min-height:160px;padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;color:#4b2236;font:15px/1.8 "Noto Serif Myanmar",Padauk,serif;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-button,a.b{flex:1;min-height:46px;border-radius:12px;border:1px solid #cfa955;background:linear-gradient(180deg,#e6c878,#b8893a);color:#2a1c08;font:700 14px "Noto Serif Myanmar",Padauk,serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
-a.v{background:#7360f2;color:#fff;border-color:#7360f2}
-.out{background:#fbf6ea;color:#2b2117;border-radius:14px;padding:14px;word-break:break-all;font-size:13px;display:none}
-#qr{background:#fff;padding:12px;border-radius:12px;align-self:center;display:none}
+button,a.b{flex:1;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--plum);font:600 14px "Noto Serif Myanmar",Padauk,serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer}
+button.pri{background:linear-gradient(135deg,#d97c9c,#a8456c);color:#fff;border:0}
+.count{font-size:13px;color:var(--plum);font-weight:600}
+.list{display:flex;flex-direction:column;gap:10px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.g .top{display:flex;align-items:center;gap:10px}
+.g .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fbe8ee;color:var(--rose);font-size:12px;font-weight:700}
+.g b{font-size:16px;color:var(--plum)}
+.g .url{font:12px/1.5 ui-monospace,monospace;color:var(--mute);word-break:break-all}
+.g .acts{display:flex;gap:6px}
+.g .acts button,.g .acts a{min-height:38px;font-size:13px;flex:1}
+.g .acts a.v{background:#7360f2;color:#fff;border-color:#7360f2}
+.qr{display:none;align-self:center;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.qr.show{display:block}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:10px 18px;border-radius:999px;background:var(--plum);color:#fff;font-size:13px;opacity:0;transition:.3s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <div class="box">
- <h1>ဧည့်သည် Link ပြုလုပ်ရန်</h1>
- <p>ဧည့်သည်အမည် ရိုက်ထည့်ပါ (ဥပမာ ဦးစိုးလင်း)။ ထိုသူ့အမည်ဖြင့် ဖွင့်မည့် ဖိတ်စာ link နှင့် QR ရပါမည်။</p>
- <input id="nm" placeholder="ဧည့်သည်အမည်" autocomplete="off">
- <button id="mk">Link ပြုလုပ်မည်</button>
- <div class="out" id="out"></div>
- <div id="qr"></div>
- <div class="row" id="acts" style="display:none"><button id="cp">Link ကူးယူရန်</button><a class="b v" id="vb">Viber ဖြင့် ပို့ရန်</a></div>
+ <h1>ဧည့်သည် Link များ ပြုလုပ်ရန်</h1>
+ <p>ဧည့်သည်အမည်တွေကို တစ်ကြောင်းတစ်ယောက်စီ (သို့) ကော်မာ “,” ခြားပြီး ထည့်ပါ။ တစ်ယောက်ချင်းစီအတွက် ကိုယ်ပိုင် link၊ QR နှင့် Viber ပို့ရန် ခလုတ် ရပါမည်။</p>
+ <textarea id="names" placeholder="ရွှေပိုးအိ&#10;ကိုထွန်း&#10;ဦးစိုးလင်း နှင့် ဇနီး&#10;ဒေါ်ခင်မာ မိသားစု"></textarea>
+ <div class="row"><button class="pri" id="mk">Link များ ပြုလုပ်မည်</button><button id="clear">ရှင်းမည်</button></div>
+ <div class="row" id="bulk" style="display:none"><span class="count" id="count" style="flex-basis:100%"></span><button id="copyAll">အားလုံး ကူးယူရန်</button><button id="csv">Excel (CSV) သိမ်းရန်</button></div>
+ <div class="list" id="list"></div>
 </div>
+<div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
-$("mk").onclick=()=>{const n=$("nm").value.trim();if(!n){$("nm").focus();return}
- const base=location.href.replace(/link\.html.*$/,"");const url=base+"?to="+encodeURIComponent(n);
- $("out").textContent=url;$("out").style.display="block";$("acts").style.display="flex";
- $("qr").innerHTML="";$("qr").style.display="block";try{new QRCode($("qr"),{text:url,width:200,height:200,colorDark:"#0b231c",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}catch(e){$("qr").style.display="none"}
- const msg=n+" ကို မင်္ဂလာဧည့်ခံပွဲသို့ လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။ "+url;
- $("vb").href="viber://forward?text="+encodeURIComponent(msg);
- $("cp").onclick=()=>{try{navigator.clipboard.writeText(url);$("cp").textContent="ကူးယူပြီးပါပြီ ✓"}catch(_){}}};
+const base=location.href.replace(/link\.html.*$/,"");
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1600)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast("ကူးယူပြီးပါပြီ ✓")}catch(_){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("ကူးယူပြီးပါပြီ ✓")}};
+const toMM=s=>String(s).replace(/\d/g,d=>"၀၁၂၃၄၅၆၇၈၉"[d]);
+let items=[];
+try{$("names").value=localStorage.getItem("guestNames")||""}catch(_){}
+$("names").addEventListener("input",()=>{try{localStorage.setItem("guestNames",$("names").value)}catch(_){}});
+$("mk").onclick=()=>{
+ const seen=new Set();items=$("names").value.split(/[\n,၊]+/).map(s=>s.trim()).filter(s=>s&&!seen.has(s)&&seen.add(s)).map(n=>({name:n,url:base+"?to="+encodeURIComponent(n)}));
+ const L=$("list");L.innerHTML="";
+ if(!items.length){$("bulk").style.display="none";$("names").focus();return}
+ items.forEach((it,i)=>{const g=document.createElement("div");g.className="g";
+  const top=document.createElement("div");top.className="top";const no=document.createElement("span");no.className="no";no.textContent=toMM(i+1);const b=document.createElement("b");b.textContent=it.name;top.append(no,b);
+  const u=document.createElement("div");u.className="url";u.textContent=it.url;
+  const msg=it.name+" ကို မင်္ဂလာဧည့်ခံပွဲသို့ လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။ "+it.url;
+  const acts=document.createElement("div");acts.className="acts";
+  const c=document.createElement("button");c.textContent="Link ကူးရန်";c.onclick=()=>copy(msg);
+  const v=document.createElement("a");v.className="v b";v.textContent="Viber";v.href="viber://forward?text="+encodeURIComponent(msg);
+  const q=document.createElement("button");q.textContent="QR";const qb=document.createElement("div");qb.className="qr";
+  q.onclick=()=>{if(!qb.dataset.done){try{new QRCode(qb,{text:it.url,width:180,height:180,colorDark:"#6e2346",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}catch(_){qb.textContent="QR မရနိုင်ပါ"}qb.dataset.done=1}qb.classList.toggle("show")};
+  acts.append(c,v,q);g.append(top,u,acts,qb);L.appendChild(g)});
+ $("count").textContent="ဧည့်သည် "+toMM(items.length)+" ဦးအတွက် link များ ရပါပြီ";$("bulk").style.display="flex";
+};
+$("clear").onclick=()=>{$("names").value="";$("list").innerHTML="";$("bulk").style.display="none";try{localStorage.removeItem("guestNames")}catch(_){}};
+$("copyAll").onclick=()=>copy(items.map(it=>it.name+" — "+it.url).join("\n"));
+$("csv").onclick=()=>{const esc=s=>'"'+String(s).replace(/"/g,'""')+'"';const csv="\ufeffName,Link\n"+items.map(it=>esc(it.name)+","+esc(it.url)).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="guest-links.csv";document.body.appendChild(a);a.click();a.remove()};
 </script>
 </body>
 </html>
