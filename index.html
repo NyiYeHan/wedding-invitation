@@ -70,6 +70,12 @@ nav#nav a.on{background:linear-gradient(135deg,#d97c9c,#b14f77);color:#fff}
 @keyframes ring{from{transform:scale(.95);opacity:1}to{transform:scale(1.14);opacity:0}}
 .garland{position:absolute;left:0;right:0;top:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(110,35,70,.12))}
 #gate .garland{top:calc(var(--top) + 0px)}
+.garland{width:min(100%,620px);left:50%;right:auto;transform:translateX(-50%)}
+#gate{padding-top:calc(var(--top) + min(17.5vw,109px) + 14px)!important;justify-content:safe center}
+#gate{overflow-y:auto}
+#home{padding-top:calc(var(--top) + 76px + min(17.5vw,109px))!important}
+@media(max-height:620px){#gate{gap:8px}#gate .gc{padding:8px 22px}}
+#gate .env .back::before{opacity:0;transition:opacity .2s}#gate.open .env .back::before{opacity:1}
 #home{position:relative}#home .garland{top:calc(var(--top) + 58px)}
 .jascorner{position:absolute;width:62px;height:62px;pointer-events:none;z-index:1}
 .jascorner.l{left:-8px;top:-10px}.jascorner.r{right:-8px;top:-10px;transform:scaleX(-1)}
