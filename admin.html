@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ဖိတ်စာ ပြင်ဆင်ရန် (Admin)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#6e2346;--rose:#c9638a;--line:#efd2da;--card:#fffaf7;--mute:#8d6676;--ok:#2f7a4c;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fdf4f5,#f9e7ea);color:#4b2236;font-family:"Noto Serif Myanmar",Padauk,serif;padding:18px 14px 120px}
+.wrap{width:min(680px,100%);margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:21px;color:var(--plum)}
+h2{margin:0 0 6px;font-size:17px;color:var(--plum)}
+p.h{margin:0;font-size:12.5px;line-height:1.8;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+label{font-size:13px;color:var(--mute);margin-top:4px}
+input[type=text],input[type=url],input[type=password],input[type=datetime-local],textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#4b2236;font:15px "Noto Serif Myanmar",Padauk,serif}
+textarea{min-height:84px;resize:vertical;line-height:1.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--plum);font-weight:600;font-size:14px}
+.btn.pri{background:linear-gradient(135deg,#d97c9c,#a8456c);color:#fff;border:0}
+.btn.sm{min-height:36px;padding:0 12px;font-size:12.5px}
+.photo{display:flex;gap:12px;align-items:center}
+.thumb{flex:none;width:92px;height:115px;border-radius:12px;background:#f3e3e8 center/cover no-repeat;border:1px solid var(--line);position:relative}
+.thumb.sq{width:110px;height:110px;background-size:contain;background-color:#fff}
+.thumb .new{position:absolute;left:6px;top:6px;padding:1px 7px;border-radius:999px;background:var(--rose);color:#fff;font-size:10px}
+.pick{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed var(--rose);color:var(--rose);font-size:13px;font-weight:600;cursor:pointer}
+.pick input{display:none}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+#login{gap:10px}
+body.locked #editor{display:none}body:not(.locked) #login{display:none}
+.err{color:var(--err);font-size:13px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:rgba(255,250,247,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+#bar .in{width:min(680px,100%);margin:0 auto;display:flex;gap:10px;align-items:center}
+#status{flex:1;font-size:13px;color:var(--mute);line-height:1.6}#status.ok{color:var(--ok)}#status.err{color:var(--err)}
+body.locked #bar{display:none}
+#log{margin:0;padding-left:18px;font-size:12px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--rose);font-size:13px}
+</style>
+</head>
+<body class="locked">
+<div class="wrap">
+ <h1>💍 မင်္ဂလာဖိတ်စာ ပြင်ဆင်ရန်</h1>
+
+ <!-- LOGIN -->
+ <div class="card" id="login">
+  <h2>ဝင်ရန်</h2>
+  <p class="h">GitHub key (fine-grained token) လိုပါသည်။ github.com → Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: <b>wedding-invitation</b> → Permissions: <b>Contents: Read and write</b>။ ဒီ key ကို ဘယ်သူ့ကိုမှ မပေးပါနှင့်။</p>
+  <label for="tok">GitHub key</label><input type="password" id="tok" autocomplete="off" placeholder="github_pat_…">
+  <label for="hook">Render Deploy Hook (အကြံပြု)</label><input type="url" id="hook" placeholder="https://api.render.com/deploy/srv-…">
+  <p class="h">Render Dashboard → wedding-invitation → Settings → Deploy Hook ကို ကူးထည့်ပါ။ ထည့်ထားမှ သိမ်းလိုက်တာနဲ့ ဖိတ်စာပေါ် ချက်ချင်း ပြောင်းပါမည်။</p>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="remember" checked> ဒီဖုန်းမှာ မှတ်ထားမည်</label>
+  <button class="btn pri" id="connect">ဝင်မည်</button><div class="err" id="cErr"></div>
+ </div>
+
+ <!-- EDITOR -->
+ <div id="editor" class="wrap" style="width:100%">
+  <div class="card"><h2>👰🤵 သတို့သား</h2>
+   <div class="photo"><div class="thumb" id="gPh"></div><label class="pick">ဓာတ်ပုံ ပြောင်းရန်<input type="file" accept="image/*" id="gPhF"></label></div>
+   <div class="two"><div><label>အမည်</label><input type="text" data-k="groom.name"></div><div><label>ဘွဲ့</label><input type="text" data-k="groom.degree"></div></div>
+   <label>အလုပ်</label><input type="text" data-k="groom.job">
+   <div class="two"><div><label>ဖခင်</label><input type="text" data-k="groom.father"></div><div><label>မိခင်</label><input type="text" data-k="groom.mother"></div></div>
+   <label>နေရပ်</label><input type="text" data-k="groom.home">
+  </div>
+  <div class="card"><h2>👰 သတို့သမီး</h2>
+   <div class="photo"><div class="thumb" id="bPh"></div><label class="pick">ဓာတ်ပုံ ပြောင်းရန်<input type="file" accept="image/*" id="bPhF"></label></div>
+   <div class="two"><div><label>အမည်</label><input type="text" data-k="bride.name"></div><div><label>ဘွဲ့</label><input type="text" data-k="bride.degree"></div></div>
+   <label>အလုပ်</label><input type="text" data-k="bride.job">
+   <div class="two"><div><label>ဖခင်</label><input type="text" data-k="bride.father"></div><div><label>မိခင်</label><input type="text" data-k="bride.mother"></div></div>
+   <label>နေရပ်</label><input type="text" data-k="bride.home">
+  </div>
+
+  <div class="card"><h2>📅 ရက်စွဲ နှင့် အချိန်</h2>
+   <div class="two"><div><label>စတင်ချိန် (countdown အတွက်)</label><input type="datetime-local" id="start"></div><div><label>ပြီးဆုံးချိန်</label><input type="datetime-local" id="end"></div></div>
+   <div class="two"><div><label>ရက်စွဲ (ဖိတ်စာပေါ်တွင်ပြမည်)</label><input type="text" data-k="dateLine" placeholder="၂၃.၂.၂၀၂၇ (အင်္ဂါနေ့)"></div><div><label>ရက်စွဲ အတို (အပေါ်ထောင့်)</label><input type="text" data-k="dateShort" placeholder="23.2.2027"></div></div>
+   <label>မြန်မာ ရက်စွဲ</label><input type="text" data-k="mmDate" placeholder="၁၃၈၈ ခုနှစ်၊ တပို့တွဲလပြည့်ကျော် (၂) ရက်">
+   <label>အချိန်</label><input type="text" data-k="timeLine" placeholder="နံနက် ၉ နာရီ မှ နေ့လည် ၁ နာရီ အထိ">
+  </div>
+
+  <div class="card"><h2>📍 နေရာ</h2>
+   <label>ခန်းမ / နေရာ အမည်</label><input type="text" data-k="venue">
+   <label>မြို့ / မြို့နယ်</label><input type="text" data-k="venueCity">
+   <label>Google Maps link</label><input type="url" data-k="mapsUrl" placeholder="https://maps.app.goo.gl/…">
+   <label>ဝတ်စားဆင်ယင်မှု (Dress code)</label><input type="text" data-k="dress">
+  </div>
+
+  <div class="card"><h2>💌 စာသားများ</h2>
+   <label>ချစ်ခြင်း စကား (heart card)</label><textarea data-k="quote"></textarea>
+   <label>ဖိတ်ကြားလွှာ စာပိုဒ်</label><textarea data-k="inviteText" style="min-height:120px"></textarea>
+   <details><summary>အလိုအလျောက် အစားထိုးမည့် စကားလုံးများ</summary><p class="h">{gF} {gM} {gN} {gHome} = သတို့သား ဖခင်၊ မိခင်၊ အမည်၊ နေရပ် · {bF} {bM} {bN} {bHome} = သတို့သမီး</p></details>
+  </div>
+
+  <div class="card"><h2>🕘 အစီအစဉ်</h2><div id="sched" style="display:flex;flex-direction:column;gap:8px"></div><button class="btn sm" id="addSched">+ အစီအစဉ် ထည့်ရန်</button></div>
+
+  <div class="card"><h2>📸 ဓာတ်ပုံများ</h2><p class="h">ဓာတ်ပုံများကို ဖုန်းထဲမှာပဲ အရွယ်ချုံ့ပြီး တင်ပါမည်။ တစ်ခါတည်း အများကြီး ရွေးလို့ရပါသည်။</p>
+   <div id="gal" style="display:flex;flex-direction:column;gap:8px"></div>
+   <label class="pick" style="align-self:flex-start">+ ဓာတ်ပုံများ ထည့်ရန်<input type="file" accept="image/*" multiple id="galF"></label>
+  </div>
+
+  <div class="card"><h2>🎁 လက်ဖွဲ့ (MMQR)</h2>
+   <div class="photo"><div class="thumb sq" id="qrPh"></div><label class="pick">QR ပုံ ပြောင်းရန်<input type="file" accept="image/*" id="qrF"></label></div>
+   <label>ဘဏ် / Pay အမျိုးအစား</label><input type="text" data-k="gift.bank" placeholder="KBZPay / MMQR">
+   <div class="two"><div><label>အကောင့် အမည်</label><input type="text" data-k="gift.name"></div><div><label>ဖုန်း / အကောင့်နံပါတ်</label><input type="text" data-k="gift.account"></div></div>
+   <label>မှတ်ချက်</label><textarea data-k="gift.note"></textarea>
+  </div>
+
+  <div class="card"><h2>⚙️ အခြား</h2>
+   <label>Link မပါဘဲ ဖွင့်ရင် ပြမည့် ဧည့်သည်အမည်</label><input type="text" data-k="defaultGuest" placeholder="ဧည့်သည်တော်">
+   <label>SMS ဖြင့် RSVP လက်ခံမည့် ဖုန်း</label><input type="text" data-k="rsvpPhone" placeholder="+959…">
+   <label>ဆုတောင်းစာ Google Sheet link (/exec)</label><input type="url" data-k="wishesApi" placeholder="https://script.google.com/macros/s/…/exec">
+   <button class="btn sm" id="logout" style="align-self:flex-start">ထွက်မည်</button>
+  </div>
+  <ul id="log"></ul>
+ </div>
+</div>
+<div id="bar"><div class="in"><div id="status">ပြင်ပြီးရင် “သိမ်းမည်” နှိပ်ပါ</div><button class="btn pri" id="save">သိမ်းမည်</button></div></div>
+
+<script>
+{
+const OWNER="NyiYeHan",REPO="wedding-invitation",BRANCH="main",API="https://api.github.com";
+const $=id=>document.getElementById(id);
+let token="",hook="",cfg=null,pending={},isDirty=false;
+const st=(t,c="")=>{$("status").textContent=t;$("status").className=c};
+const log=t=>{const li=document.createElement("li");li.textContent=t;$("log").appendChild(li)};
+const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(o.headers||{})}});if(!r.ok){let m=r.status+"";try{m+=" "+(await r.json()).message}catch(_){}throw new Error(m)}return r.status===204?null:r.json()};
+const b64utf8=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(x)};
+const fromb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+const dirty=()=>{isDirty=true;st("မသိမ်းရသေးပါ — “သိမ်းမည်” နှိပ်ပါ")};
+const getK=(o,k)=>k.split(".").reduce((a,x)=>a&&a[x],o);
+const setK=(o,k,v)=>{const ks=k.split(".");let a=o;ks.slice(0,-1).forEach(x=>{a[x]=a[x]||{};a=a[x]});a[ks.at(-1)]=v};
+
+try{const t=localStorage.getItem("wed_tok");if(t)$("tok").value=t;$("hook").value=localStorage.getItem("wed_hook")||""}catch(_){}
+async function connect(){token=$("tok").value.trim();$("cErr").textContent="";if(!token){$("cErr").textContent="GitHub key ထည့်ပါ";return}
+ hook=$("hook").value.trim();if(hook&&!/^https:\/\/api\.render\.com\/deploy\//.test(hook)){$("cErr").textContent="Deploy hook က https://api.render.com/deploy/ နဲ့ စရပါမည်";return}
+ $("connect").disabled=true;$("connect").textContent="စစ်နေပါသည်…";
+ try{const repo=await gh(`/repos/${OWNER}/${REPO}`);if(!repo.permissions||!repo.permissions.push)throw new Error("ဒီ key က ဖတ်လို့ပဲ ရပါသည်။ Contents: Read and write ပေးပါ။");
+  const f=await gh(`/repos/${OWNER}/${REPO}/contents/config.json?ref=${BRANCH}`);cfg=JSON.parse(fromb64(f.content));
+  try{if($("remember").checked){localStorage.setItem("wed_tok",token);localStorage.setItem("wed_hook",hook)}else{localStorage.removeItem("wed_tok");localStorage.removeItem("wed_hook")}}catch(_){}
+  document.body.classList.remove("locked");fill()}
+ catch(e){$("cErr").textContent=/^401/.test(e.message)?"Key မှားနေပါသည် (သို့) သက်တမ်းကုန်သွားပါပြီ":/^404/.test(e.message)?"ဒီ key က wedding-invitation repository ကို မမြင်ရပါ":e.message}
+ $("connect").disabled=false;$("connect").textContent="ဝင်မည်"}
+$("connect").onclick=connect;
+$("logout").onclick=()=>{try{localStorage.removeItem("wed_tok");localStorage.removeItem("wed_hook")}catch(_){}location.reload()};
+
+/* images */
+const imgURL=p=>pending[p]?`data:${pending[p].type};base64,${pending[p].data}`:"./"+encodeURI(p)+"?v="+encodeURIComponent(cfg.version||"");
+const thumb=(el,p)=>{el.style.backgroundImage=p?`url("${imgURL(p)}")`:"";el.innerHTML=pending[p]?'<span class="new">NEW</span>':""};
+async function prep(file,max,png){const u=URL.createObjectURL(file),img=new Image();img.src=u;await img.decode();const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+ c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const g=c.getContext("2d");if(png){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+ const type=png?"image/png":"image/jpeg";return{type,data:c.toDataURL(type,.86).split(",")[1]}}
+const nn=(pre,ext="jpg")=>`img/${pre}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.${ext}`;
+async function setPhoto(file,key,el,pre,png){st("ဓာတ်ပုံ ပြင်ဆင်နေပါသည်…");const p=nn(pre,png?"png":"jpg");pending[p]=await prep(file,png?1000:1600,png);setK(cfg,key,p);thumb(el,p);dirty()}
+$("gPhF").onchange=e=>e.target.files[0]&&setPhoto(e.target.files[0],"groom.photo",$("gPh"),"groom");
+$("bPhF").onchange=e=>e.target.files[0]&&setPhoto(e.target.files[0],"bride.photo",$("bPh"),"bride");
+$("qrF").onchange=e=>e.target.files[0]&&setPhoto(e.target.files[0],"gift.qr",$("qrPh"),"qr",true);
+
+/* form */
+const toLocal=iso=>{if(!iso)return"";const d=new Date(iso);if(isNaN(d))return"";const off=6.5*60;const y=new Date(d.getTime()+off*60000);return y.toISOString().slice(0,16)};
+const fromLocal=v=>v?v+":00+06:30":"";
+function fill(){cfg.gift=cfg.gift||{};cfg.schedule=cfg.schedule||[];cfg.gallery=cfg.gallery||[];
+ document.querySelectorAll("[data-k]").forEach(el=>{el.value=getK(cfg,el.dataset.k)||"";el.oninput=()=>{setK(cfg,el.dataset.k,el.value);dirty()}});
+ $("start").value=toLocal(cfg.start);$("end").value=toLocal(cfg.end);
+ $("start").oninput=()=>{cfg.start=fromLocal($("start").value);dirty()};$("end").oninput=()=>{cfg.end=fromLocal($("end").value);dirty()};
+ thumb($("gPh"),cfg.groom.photo);thumb($("bPh"),cfg.bride.photo);thumb($("qrPh"),cfg.gift.qr);renderSched();renderGal();st("ပြင်ပြီးရင် “သိမ်းမည်” နှိပ်ပါ")}
+function tools(arr,i,re){const d=document.createElement("div");d.className="tools";
+ const mk=(t,f)=>{const b=document.createElement("button");b.className="btn sm";b.textContent=t;b.onclick=()=>{f();re();dirty()};d.appendChild(b)};
+ if(i>0)mk("↑ အပေါ်",()=>{[arr[i-1],arr[i]]=[arr[i],arr[i-1]]});if(i<arr.length-1)mk("↓ အောက်",()=>{[arr[i+1],arr[i]]=[arr[i],arr[i+1]]});mk("ဖျက်ရန်",()=>arr.splice(i,1));return d}
+function renderSched(){const box=$("sched");box.replaceChildren();cfg.schedule.forEach((s,i)=>{const d=document.createElement("div");d.className="item";
+ d.innerHTML='<div class="two"><div><label>အချိန်</label><input type="text" class="a"></div><div><label>ခေါင်းစဉ်</label><input type="text" class="b"></div></div><label>အသေးစိတ်</label><input type="text" class="c">';
+ [["a","time"],["b","t"],["c","d"]].forEach(([c,k])=>{const el=d.querySelector("."+c);el.value=s[k]||"";el.oninput=()=>{s[k]=el.value;dirty()}});d.appendChild(tools(cfg.schedule,i,renderSched));box.appendChild(d)})}
+$("addSched").onclick=()=>{cfg.schedule.push({time:"",t:"",d:""});renderSched();dirty()};
+function renderGal(){const box=$("gal");box.replaceChildren();cfg.gallery.forEach((g,i)=>{const d=document.createElement("div");d.className="item";
+ const ph=document.createElement("div");ph.className="photo";const th=document.createElement("div");th.className="thumb";thumb(th,g.img);
+ const pk=document.createElement("label");pk.className="pick";pk.textContent="ပြောင်းရန်";const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.onchange=async()=>{if(!fi.files[0])return;st("ဓာတ်ပုံ ပြင်ဆင်နေပါသည်…");const p=nn("photo");pending[p]=await prep(fi.files[0],1600);g.img=p;renderGal();dirty()};pk.appendChild(fi);
+ ph.append(th,pk);const lb=document.createElement("label");lb.textContent="ဓာတ်ပုံ "+(i+1)+" စာတန်း";const ip=document.createElement("input");ip.type="text";ip.value=g.cap||"";ip.oninput=()=>{g.cap=ip.value;dirty()};
+ d.append(ph,lb,ip,tools(cfg.gallery,i,renderGal));box.appendChild(d)})}
+$("galF").onchange=async e=>{const fs=[...e.target.files];for(const [i,f] of fs.entries()){st(`ဓာတ်ပုံ ${i+1}/${fs.length} ပြင်ဆင်နေပါသည်…`);const p=nn("photo");pending[p]=await prep(f,1600);cfg.gallery.push({img:p,cap:"မင်္ဂလာအမှတ်တရ ဓာတ်ပုံ"})}e.target.value="";renderGal();dirty()};
+addEventListener("beforeunload",e=>{if(isDirty){e.preventDefault();e.returnValue=""}});
+
+/* save: one commit with config.json + new images, then deploy */
+function problems(){const p=[];if(!cfg.groom.name.trim()||!cfg.bride.name.trim())p.push("သတို့သား၊ သတို့သမီး အမည် ထည့်ပါ");if(cfg.mapsUrl&&!/^https:\/\//.test(cfg.mapsUrl))p.push("Google Maps link က https:// နဲ့ စရပါမည်");if(cfg.wishesApi&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.wishesApi))p.push("Google Sheet link မှားနေပါသည်");if(!cfg.start||isNaN(new Date(cfg.start)))p.push("စတင်ချိန် ထည့်ပါ");return p}
+$("save").onclick=async()=>{if(!cfg)return;const bad=problems();if(bad.length){st(bad[0],"err");return}
+ $("save").disabled=true;$("log").replaceChildren();st("သိမ်းနေပါသည်…");
+ try{cfg.version="w"+Date.now();
+  const ref=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`),head=ref.object.sha,commit=await gh(`/repos/${OWNER}/${REPO}/git/commits/${head}`);
+  const used=new Set([cfg.groom.photo,cfg.bride.photo,cfg.gift.qr,...cfg.gallery.map(g=>g.img)]);const files=Object.entries(pending).filter(([p])=>used.has(p));const tree=[];
+  for(const [i,[path,f]] of files.entries()){st(`ဓာတ်ပုံ ${i+1}/${files.length} တင်နေပါသည်…`);const b=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",body:JSON.stringify({content:f.data,encoding:"base64"})});tree.push({path,mode:"100644",type:"blob",sha:b.sha});log("တင်ပြီး: "+path)}
+  const cb=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",body:JSON.stringify({content:b64utf8(JSON.stringify(cfg,null,1)),encoding:"base64"})});tree.push({path:"config.json",mode:"100644",type:"blob",sha:cb.sha});
+  const t=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:"POST",body:JSON.stringify({base_tree:commit.tree.sha,tree})});
+  const c=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",body:JSON.stringify({message:"Update wedding invitation from admin",tree:t.sha,parents:[head]})});
+  await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:"PATCH",body:JSON.stringify({sha:c.sha})});log("GitHub ထဲ သိမ်းပြီးပါပြီ ✓");
+  if(hook){try{await fetch(hook,{method:"POST",mode:"no-cors"});log("Render ကို deploy လုပ်ခိုင်းပြီး ✓")}catch(_){log("Deploy hook ကို မရောက်ပါ")}}
+  pending={};isDirty=false;fill();st("သိမ်းပြီးပါပြီ ✓ ဖိတ်စာပေါ် တင်နေပါသည်… (၁ မိနစ်ခန့်)");
+  const want=cfg.version,t0=Date.now();const poll=async()=>{try{const r=await fetch("./config.json?v="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.json()).version===want){st("ပြီးပါပြီ ✓ ဖိတ်စာပေါ်မှာ ပြောင်းသွားပါပြီ","ok");$("save").disabled=false;return}}catch(_){}
+   if(Date.now()-t0>240000){st(hook?"သိမ်းပြီးပါပြီ — ခဏနေမှ ဖိတ်စာကို ပြန်ဖွင့်ကြည့်ပါ":"သိမ်းပြီးပါပြီ ✓ ဒါပေမယ့် Deploy Hook မထည့်ရသေးလို့ Render dashboard မှ Manual Deploy လုပ်ပါ","ok");$("save").disabled=false;return}setTimeout(poll,5000)};poll()}
+ catch(e){if(/^403/.test(e.message))e.message="Key က ဖတ်လို့ပဲ ရပါသည် — GitHub မှာ Contents: Read and write ပြောင်းပါ";else if(/^401/.test(e.message))e.message="Key သက်တမ်းကုန်သွားပါပြီ — ထွက်ပြီး key အသစ်ဖြင့် ပြန်ဝင်ပါ";
+  st("မသိမ်းနိုင်ပါ: "+e.message,"err");log(e.message);$("save").disabled=false}};
+if($("tok").value)connect();
+}
+</script>
+</body>
+</html>
